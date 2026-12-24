@@ -58,6 +58,7 @@ input[aria-invalid=true]{border-color:var(--bad)}
 #lane{align-self:stretch;position:relative}
 #fides{position:absolute;left:0;top:0;width:100%;transition:transform .35s cubic-bezier(.3,.8,.3,1)}
 #fides svg{position:absolute;left:0;top:0;width:26px;height:32px}
+#fides .close{display:none}
 #fides div{margin:26px 0 0 20px;background:var(--fides);color:#000;border-radius:6px;padding:12px 16px 14px;font:400 17px/1.4 var(--hand)}
 #fides b{display:block;font-weight:500;font-size:15px}
 #art svg{display:block;width:100%;max-height:68vh}
@@ -67,8 +68,15 @@ input[aria-invalid=true]{border-color:var(--bad)}
 
 @media(max-width:1080px){main{grid-template-columns:minmax(0,400px) minmax(0,250px);justify-content:center}#art{display:none}}
 @media(max-width:720px){
-  main{grid-template-columns:minmax(0,440px);align-content:start;gap:20px;padding-block:32px}
-  #fides{position:relative;transform:none!important}
+  body{background:#000}
+  main{grid-template-columns:minmax(0,440px);align-content:start;padding-block:24px 40px}
+  form{gap:18px}
+  input{scroll-margin-block:48px 96px}
+  /* FIDES moves into the form, right under the box you are typing in, above the keyboard */
+  #fides{position:relative;transform:none!important;padding-top:9px}
+  #fides .far{display:none}#fides .close{display:block;left:14px;width:16px;height:10px}
+  #fides div{margin:0;padding:9px 14px 10px;font-size:16px}
+  #fides b{display:inline;margin-right:8px;font-size:16px;text-decoration:underline;text-underline-offset:3px}
 }
 @media(prefers-reduced-motion:reduce){.pen{animation:none}#fides{transition:none}}
 </style>
@@ -95,13 +103,13 @@ input[aria-invalid=true]{border-color:var(--bad)}
     </div>
     <div class="field">
       <div class="top"><label for="pass">Password</label><button type="button" class="link" id="lost">Forgot password?</button></div>
-      <div class="box"><input id="pass" name="password" type="password" autocomplete="current-password" maxlength="200" aria-describedby="e-pass"><button type="button" id="eye" aria-label="Show password">Show</button></div>
+      <div class="box"><input id="pass" name="password" type="password" autocomplete="current-password" maxlength="200" enterkeyhint="go" aria-describedby="e-pass"><button type="button" id="eye" aria-label="Show password">Show</button></div>
       <p class="err" id="e-pass"></p>
     </div>
     <button id="send">Log in</button>
     <p id="said" role="status"></p>
   </form>
-  <div id="lane"><div id="fides"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M2 2l7 27 7-11 9-4z" fill="#ff7657" stroke="#000" stroke-width="1.5"/></svg><div aria-live="polite"><b>FIDES</b><span id="tip"></span></div></div></div>
+  <div id="lane"><div id="fides"><svg class="far" viewBox="0 0 26 32" aria-hidden="true"><path d="M2 2l7 27 7-11 9-4z" fill="#ff7657" stroke="#000" stroke-width="1.5"/></svg><svg class="close" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 10L8 0l8 10z" fill="#ff7657"/></svg><div aria-live="polite"><b>FIDES</b><span id="tip"></span></div></div></div>
   <div id="art" aria-hidden="true"></div>
 </main>
 
@@ -130,14 +138,20 @@ const tips={
   log:{user:'Type the email or username you signed up with.',pass:'Capital letters matter here.'},
   make:{name:'This is the name others see beside your cursor.',user:'Either one works. With an email you can reset a lost password.',pass:'8 characters or more. A short sentence is easy to remember.'}};
 let near=user;
-const place=()=>{ $('#tip').textContent=tips[making?'make':'log'][near.id];
+const small=matchMedia('(max-width:720px)');
+const place=()=>{ const f=near.closest('.field');
+  if(small.matches){ if(lane.parentNode!==f) f.append(lane) } else if(lane.parentNode!==$('main')) $('main').insertBefore(lane,$('#art'));
+  $('#tip').textContent=tips[making?'make':'log'][near.id];
   $('#fides').style.transform=`translateY(${near.getBoundingClientRect().top-lane.getBoundingClientRect().top+20}px)` };
 [name,user,pass].forEach(f=>f.addEventListener('focus',()=>{near=f;place()}));
-new ResizeObserver(place).observe($('#form'));
+new ResizeObserver(place).observe($('#form')); small.addEventListener('change',()=>place());
+// when the phone keyboard opens, keep the box and its tip in view
+self.visualViewport?.addEventListener('resize',()=>{ if(small.matches&&document.activeElement===near) near.closest('.field').scrollIntoView({block:'center'}) });
 
 /* ---- Log in / create account, kept in the address: login.html#create ---- */
 const errs=()=>[name,user,pass].forEach(f=>{f.removeAttribute('aria-invalid');$('#e-'+f.id).textContent=''});
-const show=()=>{ making=location.hash==='#create'; errs(); $('#said').textContent='';
+const peek=on=>{pass.type=on?'text':'password';$('#eye').textContent=on?'Hide':'Show';$('#eye').setAttribute('aria-label',on?'Hide password':'Show password')};
+const show=()=>{ making=location.hash==='#create'; errs(); peek(false); $('#said').textContent='';
   $('#title').textContent=$('#send').textContent=making?'Create account':'Log in';
   document.title=making?'Create your FIDES Studio account':'Log in to FIDES Studio';
   $('#ask').textContent=making?'Already have an account?':'New to Studio?'; $('#swap').textContent=making?'Log in':'Create an account';
@@ -146,7 +160,7 @@ const show=()=>{ making=location.hash==='#create'; errs(); $('#said').textConten
 $('#swap').onclick=()=>{location.hash=making?'login':'create'};
 addEventListener('hashchange',show); show();
 
-$('#eye').onclick=()=>{const open=pass.type==='password';pass.type=open?'text':'password';$('#eye').textContent=open?'Hide':'Show';$('#eye').setAttribute('aria-label',open?'Hide password':'Show password')};
+$('#eye').onclick=()=>peek(pass.type==='password');
 $('#lost').onclick=()=>{$('#said').textContent='Password reset is not connected yet.'};
 
 /* ---- Checks only. TODO: send to the account server over HTTPS when it exists. Never store the password here. ---- */
