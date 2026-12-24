@@ -90,6 +90,23 @@ header .end{display:flex;gap:18px;align-items:center}
 #map .stop{fill:#2b2d31}
 #map .stop:hover{fill:#4a4d53}
 
+/* ---------- FIDES checks the steps ---------- */
+#why{border-top:1px solid var(--line)}
+#why .two{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+#yours{border-top:1px solid var(--line)}
+.who{margin-top:clamp(36px,5vw,64px);max-width:30em;color:var(--ink);font:500 clamp(21px,2.3vw,31px)/1.3 var(--display);text-wrap:balance}
+#sum{border:1px solid #4a4d53;border-radius:14px;padding:clamp(20px,3vw,38px);background:#000 radial-gradient(#2c2f33 1.2px,transparent 1.4px) center/28px 28px}
+#sum ol{list-style:none;margin:0;padding:0;font:400 clamp(30px,3.4vw,44px)/1.3 var(--hand)}
+#sum li{position:relative;width:max-content;min-height:1.3em;padding:4px 62px 4px 16px;margin-left:-6px}
+#sum li.no::before{content:"";position:absolute;inset:2px 42px 2px 0;border:4px solid #ff5a5a;border-radius:52% 46% 55% 45%/58% 52% 48% 50%}
+#sum li.yes::after{content:"";position:absolute;right:22px;top:.32em;width:.3em;height:.58em;border:solid var(--mate);border-width:0 5px 5px 0;transform:rotate(40deg)}
+#picks{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;min-height:48px}
+#picks button{min-height:48px;padding:0 20px;border-radius:8px;border:1px solid #6a6d74;background:#0d0e10;color:var(--ink);font:400 20px var(--hand)}
+#picks button:hover{border-color:var(--ink)}
+#picks [aria-pressed=true]{background:var(--ink);color:#000}
+#tutor{background:var(--fides);color:#000;border-radius:6px;padding:14px 18px 16px;font:400 18px/1.4 var(--hand);min-height:104px}
+#tutor b{display:block;font-weight:500;font-size:15px}
+
 /* ---------- Two devices ---------- */
 .band{padding-block:clamp(72px,10vw,136px)}
 #devices{border-top:1px solid var(--line);background:var(--panel)}
@@ -162,7 +179,7 @@ footer nav a{color:var(--ink)}
   #says{align-items:start;margin-top:14px}
   #says section{width:100%;gap:14px}
   #says p{font-size:16px}
-  .two,.steps{grid-template-columns:minmax(0,1fr)}
+  .two,.steps,#why .two{grid-template-columns:minmax(0,1fr)}
   .prices{grid-template-columns:minmax(0,1fr)}
   .prices li,.prices li+li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 16px;padding:16px 0;border-left:0}
   .prices li+li{border-top:1px solid var(--line)}
@@ -192,12 +209,12 @@ footer nav a{color:var(--ink)}
 
 <main>
 <div id="tour"><div id="stage">
-  <svg id="board" role="img" aria-label="Example board: a hand-drawn bike light, a question about battery life answered by FIDES, a list of decisions, and a speaker crossed out by FIDES"></svg>
+  <svg id="board" role="img" aria-label="Example board: a hand-drawn bike light, a question about battery life where FIDES guides the next step, a list of decisions, and a speaker crossed out by FIDES"></svg>
   <div class="shade"></div>
   <div id="says">
     <section class="on">
       <h1>A shared whiteboard with an AI on the team</h1>
-      <p>Plan your day, study, write and sketch on one live board, alone or with a group. FIDES is on it with you: she answers beside your work and remembers each project.</p>
+      <p>Plan your day, study, write and sketch on one live board, alone or with a group. FIDES is on it with you: she checks your steps, explains what is unclear and remembers each project.</p>
       <div class="row"><a class="btn main" href="login.html#create">Create account</a><button class="btn ghost" id="try">Try drawing</button></div>
     </section>
     <section>
@@ -206,7 +223,7 @@ footer nav a{color:var(--ink)}
     </section>
     <section>
       <h2>Ask FIDES beside the drawing</h2>
-      <p>Put the question where the problem is. The answer lands on the same board, next to the sketch it belongs to, not in a separate chat window.</p>
+      <p>Put the question where the problem is. FIDES replies on the same board, next to the sketch. She points you to the next step, and you work it out.</p>
     </section>
     <section>
       <h2>Come back and nothing is lost</h2>
@@ -223,10 +240,34 @@ footer nav a{color:var(--ink)}
   </div>
 </div></div>
 
+<section id="why" class="band"><div class="wrap two">
+  <div class="stack">
+    <h2>You do the thinking. FIDES checks the steps.</h2>
+    <p>Many AI tools give you the finished answer. You wait, you copy it, and you learn little. FIDES works like a good teacher: she watches how you solve it and shows you where to look again.</p>
+    <p>Try it. Choose the next line of this problem.</p>
+  </div>
+  <div id="sum">
+    <ol><li>2x + 6 = 14</li><li id="ln2"></li><li id="ln3"></li></ol>
+    <div id="picks" role="group"></div>
+    <div id="tutor" aria-live="polite"><b>FIDES</b><span></span></div>
+  </div>
+</div></section>
+
+<section id="yours" class="band"><div class="wrap">
+  <h2>The work stays yours</h2>
+  <ul class="steps">
+    <li><svg id="s4" viewBox="0 0 300 200" aria-hidden="true"></svg><h3>Study with your own notes</h3><p>Put the lecture PDF on the board and write your own notes beside it. When a part is not clear, ask FIDES right there.</p></li>
+    <li><svg id="s5" viewBox="0 0 300 200" aria-hidden="true"></svg><h3>Plan your own research</h3><p>You make the plan. FIDES looks for what you missed, and tells you if there is a more suitable way.</p></li>
+    <li><svg id="s6" viewBox="0 0 300 200" aria-hidden="true"></svg><h3>Teach from your phone</h3><p>Connect the laptop to the projector and write on your phone. The lecture notes and the whiteboard are in one place, with no markers to buy or throw away.</p></li>
+  </ul>
+  <p class="who">For students, lecturers, researchers and professionals. FIDES is here to improve your skill, not to replace it.</p>
+</div></section>
+
 <section id="devices" class="band"><div class="wrap two">
   <div class="stack">
     <h2>Draw on the phone, see it on the laptop</h2>
     <p>One board, open on every screen. Try it here: draw on the white phone and watch the laptop.</p>
+    <p>This works without FIDES too, so you can use it as a plain whiteboard.</p>
     <button class="clear" id="wipe2">Clear the drawing</button>
   </div>
   <div class="rig">
@@ -258,8 +299,9 @@ footer nav a{color:var(--ink)}
 <section id="questions" class="band"><div class="wrap two">
   <h2>Questions</h2>
   <div>
-    <details open><summary>Who is FIDES?</summary><p>FIDES is the AI member of your board. She reads what is there, answers questions and keeps the project's memory.</p></details>
+    <details open><summary>Who is FIDES?</summary><p>FIDES is the AI member of your board. She looks at your work, checks the steps, explains what is unclear and keeps the project's memory.</p></details>
     <details><summary>Does Studio use my microphone?</summary><p>Not now. You write to FIDES on the board. If we add voice later, it will work only when you press the microphone button.</p></details>
+    <details><summary>Will FIDES do my work for me?</summary><p>No. You do the work, and she watches the steps like a teacher. She shows you where to look again, so you learn to solve it yourself.</p></details>
     <details><summary>What can I use Studio for?</summary><p>Daily plans, study notes, stories, sketches and projects. You can write, draw, and add PDFs and pictures. Groups are there when you want to work with others.</p></details>
     <details><summary>Who can see my boards?</summary><p>Your own work is private to your account. A group's boards are only for the members its leader has added. The <a href="privacy.html">Privacy page</a> explains what the AI receives.</p></details>
     <details><summary>Do I need to install anything?</summary><p>No. Studio is a web page. Log in from the browser on your laptop or phone.</p></details>
@@ -314,7 +356,7 @@ const world=
   // question and answer
   pen(arrow(590,205,700,110,830,170),'#a9abb0',3)+
   card(850,110,280,170,MATE)+write(872,162,['How long does it','run on one charge?'],'#000')+
-  card(1190,200,320,230,FIDES)+write(1214,252,['1,200 mAh at 300 mA','is about 4 hours.','At half the current,','about 8 hours.'],'#000')+
+  card(1190,200,320,230,FIDES)+write(1214,252,['You have 1,200 mAh','and the light uses','300 mA. What do you','divide by what?'],'#000')+
   pen(arrow(1138,190,1170,190,1200,196),INK,3)+
   pen([...R(880,350,160,70),...R(1042,372,12,26),L(912,366,912,404),L(942,366,942,404),L(972,366,972,404)])+write(880,460,'1,200 mAh')+
   // decisions
@@ -421,8 +463,25 @@ $('#wipe2').onclick=()=>{layers.forEach(l=>l.textContent='');hand()};
 /* ---- Pictures for the three steps ---- */
 $('#s1').innerHTML=still(R(50,45,200,42),INK,3)+write(64,73,'you@example.com','#c9cbd0',18)+card(50,110,200,42,INK)+write(112,137,'Continue','#000',18);
 $('#s2').innerHTML=still([...R(35,40,100,70),...R(165,40,100,70),...R(35,130,100,40)],'#74777e',3)+still([...R(165,130,100,40),L(215,140,215,160),L(205,150,225,150)],MATE,3)+still([E(70,75,18,18),L(95,62,120,62),L(95,78,115,78),L(180,95,205,60),L(205,60,222,82),L(222,82,250,55)],INK,3);
+$('#s4').innerHTML=still(R(28,28,104,144),'#74777e',3)+write(44,58,'PDF',FIDES,17)+still([L(44,78,116,78),L(44,96,116,96),L(44,114,100,114),L(44,132,112,132)],'#74777e',3)+still(E(80,105,48,18),MATE,3)+still(arrow(130,104,142,96,156,84),MATE,3)+write(160,66,['my own words:','force = change','of momentum'],INK,16)+card(160,132,112,40,FIDES)+write(172,158,'Why change?','#000',15);
+$('#s5').innerHTML=still([...R(26,34,96,42),...R(26,124,96,42),...R(178,34,96,42),L(74,78,74,122),L(124,55,176,55)],INK,3)+write(42,61,'question',INK,16)+write(46,151,'method',INK,16)+write(200,61,'data',INK,16)+`<rect x="178" y="124" width="96" height="42" rx="3" fill="none" stroke="${FIDES}" stroke-width="3" stroke-dasharray="8 7"/>`+write(188,151,'budget?',FIDES,17)+still(arrow(124,145,150,143,174,145),FIDES,3);
+$('#s6').innerHTML=still([...R(58,24,184,86),L(130,110,130,140),L(104,142,156,142),L(44,24,256,24)],INK,3)+still(smooth([[84,100],[104,60],[124,84],[146,50],[170,92],[196,58],[216,70]]),FIDES,4)+still([...R(196,150,62,32)],MATE,3)+still(smooth([[205,173],[211,161],[217,168],[224,158],[231,171],[239,160],[246,164]]),FIDES,3)+still(arrow(227,146,230,130,227,115),'#a9abb0',2.5);
 $('#s3').innerHTML=still([E(85,95,42,42),L(85,95,85,66),L(85,95,106,106)],INK,3)+still(arrow(135,90,150,82,166,84),'#a9abb0',3)+card(174,55,100,82,FIDES)+write(186,84,['Try a','bigger dial'],'#000',15);
 
+
+/* ---- FIDES as a teacher: she never says the answer, only where to look ---- */
+const tutor=$('#tutor span'), ln2=$('#ln2'), ln3=$('#ln3');
+const plan=[
+  {at:ln2,label:'Choose line 2',right:'2x = 8',options:{'2x = 20':'Look at line 2 again. The 6 is added to 2x. What do you do to both sides to take it away?','2x = 8':'Yes, that step is right. Now you finish it: what is x?'}},
+  {at:ln3,label:'Choose line 3',right:'x = 4',options:{'x = 2':'Test it. Put 2 in place of x in line 1. Do you get 14?','x = 4':'Correct. And you solved it yourself.'}}];
+let part=0;
+const choose=o=>{ const p=plan[part],ok=o===p.right; p.at.textContent=o; p.at.className=ok?'yes':'no'; tutor.textContent=p.options[o];
+  if(ok){ part++; offer() } else for(const b of $('#picks').children) b.setAttribute('aria-pressed',b.textContent===o) };
+const offer=()=>{ const p=plan[part], had=$('#picks').contains(document.activeElement); $('#picks').replaceChildren(); $('#picks').setAttribute('aria-label',p?p.label:'Finished');
+  const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;$('#picks').append(b)};
+  if(p) for(const o in p.options) add(o,()=>choose(o)); else add('Try again',()=>{part=0;for(const l of [ln2,ln3]){l.textContent='';l.className=''}offer();choose('2x = 20')});
+  if(had) $('#picks').firstChild.focus({preventScroll:true}) };
+offer(); choose('2x = 20');
 }
 </script>
 </body>
