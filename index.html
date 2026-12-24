@@ -69,7 +69,7 @@ header .end{display:flex;gap:18px;align-items:center}
 .seg{display:flex;background:#000;border:1px solid #4a4d53;border-radius:8px;overflow:hidden;pointer-events:auto}
 .seg button{background:none;border:0;border-left:1px solid var(--line);color:var(--soft);min-height:44px;padding:0 15px;white-space:nowrap}
 .seg button:first-child{border-left:0}
-.seg button:hover:not(:disabled){color:var(--ink);background:#1b1d20}
+@media(hover:hover){.seg button:hover:not(:disabled,[aria-pressed=true]){color:var(--ink);background:#1b1d20}}
 .seg button:disabled{color:#686b71;cursor:default}
 .seg [aria-pressed=true],.seg [aria-pressed=true]:hover{background:var(--ink);color:#000;font-weight:600}
 .seg button:focus-visible{outline-offset:-3px}
@@ -202,7 +202,7 @@ footer nav{margin:0;flex-wrap:wrap;gap:4px 28px}
 <section id="devices" class="band"><div class="wrap two">
   <div class="stack">
     <h2>Draw on the phone, see it on the laptop</h2>
-    <p>One board, open on every screen. Try it here: draw on the phone and watch the laptop.</p>
+    <p>One board, open on every screen. Try it here: draw on the white phone and watch the laptop.</p>
     <button class="clear" id="wipe2">Clear the drawing</button>
   </div>
   <div class="rig">
@@ -332,11 +332,18 @@ $('#try').onclick=()=>{ pick('draw'); if(innerWidth>900){loose();return fly(fit(
 pick(finger?'':'draw');
 // on a touch screen, drawing switches itself off once the board has left the screen
 const seen=new IntersectionObserver(([e])=>{ if(finger&&tool&&!e.isIntersecting) pick('') }); seen.observe(board);
-// two fingers scroll the page, even while drawing
-const twoFingers=(el,active,cancel)=>{ let y=null; const mid=e=>(e.touches[0].clientY+e.touches[1].clientY)/2;
-  el.addEventListener('touchstart',e=>{ if(active()&&e.touches.length===2){ cancel(); y=mid(e) } },{passive:true});
-  el.addEventListener('touchmove',e=>{ if(y===null||e.touches.length<2) return; const m=mid(e); scrollBy({top:y-m,behavior:'instant'}); y=m },{passive:true});
-  for(const x of ['touchend','touchcancel']) el.addEventListener(x,()=>y=null); };
+// two fingers scroll the page, even while drawing. The box is small, so the second finger may land outside it: listen on the whole page
+const twoFingers=(el,active,cancel)=>{ let on=false,y=null,v=0,last=0,glide=0;
+  const mid=e=>{let t=0;for(const f of e.touches)t+=f.clientY;return t/e.touches.length};
+  const mineToo=e=>[...e.touches].some(f=>el.contains(f.target));
+  const begin=e=>{ on=true; cancel(); y=mid(e); v=0; last=e.timeStamp };
+  document.addEventListener('touchstart',e=>{ cancelAnimationFrame(glide); if(e.touches.length>1&&(on||(active()&&mineToo(e)))) begin(e) },{passive:true});
+  document.addEventListener('touchmove',e=>{ if(e.touches.length<2) return; if(!on){ if(active()&&mineToo(e)) begin(e); return }
+    const m=mid(e),d=y-m,dt=e.timeStamp-last; if(!d) return; scrollBy({top:d,behavior:'instant'}); if(dt>0) v=.6*v+.4*d/dt; y=m; last=e.timeStamp },{passive:true});
+  const end=e=>{ if(!on) return; if(e.touches.length>1){ y=mid(e); return }
+    on=false; if(e.timeStamp-last>80||calm.matches) return;          // let go while moving: glide a little, like a normal scroll
+    let t0=performance.now(); const roll=t=>{ const dt=Math.max(0,t-t0); t0=t; v*=Math.exp(-dt/320); if(Math.abs(v)<.02) return; scrollBy({top:v*dt,behavior:'instant'}); glide=requestAnimationFrame(roll) }; glide=requestAnimationFrame(roll) };
+  for(const x of ['touchend','touchcancel']) document.addEventListener(x,end,{passive:true}); };
 let grab; board.addEventListener('pointerdown',e=>{ if(tool!=='move'||e.button||!e.isPrimary) return; e.preventDefault(); board.setPointerCapture(e.pointerId); loose(); grab=[e.clientX-view[1],e.clientY-view[2]] });
 board.addEventListener('pointermove',e=>{ if(grab&&e.isPrimary) show([view[0],e.clientX-grab[0],e.clientY-grab[1]]) });
 for(const x of ['pointerup','pointercancel']) board.addEventListener(x,()=>grab=null);
@@ -361,10 +368,17 @@ $('#wipe').onclick=()=>{mine.textContent='';count()};
 const pads=[...document.querySelectorAll('.pad')];
 const still=(d,c,w)=>[d].flat().map(q=>`<path class="pen" stroke="${c}" stroke-width="${w}" d="${q}"/>`).join('');
 const same=still([...R(70,70,150,96),L(70,70,145,22),L(145,22,220,70),...R(128,112,34,54)],INK,5)+still([E(300,62,26,26),arrow(330,98,370,130,420,130)],MATE,5)+write(250,190,'morning sun this side',MATE,30);
-pads.forEach(p=>p.innerHTML=`<rect width="640" height="360" fill="url(#dots)"/>${same}<g></g>`);
+// a pencil draws on the phone and the same line appears on the laptop, until the visitor draws
+const wave='M236 292C268 222 304 226 316 270S366 322 402 266 456 226 486 262 530 300 566 256';
+const demo=phone=>{ const run=!calm.matches, time='dur="5s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.5;1"';
+  return `<g class="demo">${phone?write(60,284,'Draw here',INK,34):''}<path class="pen" pathLength="1" stroke-dasharray="1" stroke="${FIDES}" stroke-width="6" d="${wave}">${run?`<animate attributeName="stroke-dashoffset" values="1;0;0" ${time}/>`:''}</path>`+
+    (phone?`<g ${run?'':'transform="translate(566 256)"'}><path d="M0 0l9-31 58-58 22 22-58 58z" fill="${INK}"/><path d="M0 0l9-31 22 22z" fill="${FIDES}"/>${run?`<animateMotion path="${wave}" keyPoints="0;1;1" ${time}/>`:''}</g>`:'')+`</g>`; };
+pads.forEach(p=>p.innerHTML=`<rect width="640" height="360" fill="url(#dots)"/>${same}${demo(p.closest('.phone'))}<g></g>`);
 const layers=pads.map(p=>p.lastElementChild);
-pads.forEach((p,i)=>{ const drop=drawOn(p,e=>{const r=p.getBoundingClientRect();return [(e.clientX-r.left)/r.width*640,(e.clientY-r.top)/r.height*360]},layers,FIDES,6,e=>i===1||e.pointerType!=='touch'); if(i===1) twoFingers(p,()=>true,drop) });
-$('#wipe2').onclick=()=>layers.forEach(l=>l.textContent='');
+const hand=()=>pads.forEach(p=>p.querySelector('.demo').style.display=layers[0].childElementCount?'none':'');
+const watch=new IntersectionObserver(es=>pads.forEach(p=>es.at(-1).isIntersecting?p.unpauseAnimations():p.pauseAnimations())); watch.observe($('.rig'));
+pads.forEach((p,i)=>{ const drop=drawOn(p,e=>{const r=p.getBoundingClientRect();return [(e.clientX-r.left)/r.width*640,(e.clientY-r.top)/r.height*360]},layers,FIDES,6,e=>i===1||e.pointerType!=='touch',hand); if(i===1) twoFingers(p,()=>true,drop) });
+$('#wipe2').onclick=()=>{layers.forEach(l=>l.textContent='');hand()};
 
 /* ---- Pictures for the three steps ---- */
 $('#s1').innerHTML=still(R(50,45,200,42),INK,3)+write(64,73,'you@example.com','#c9cbd0',18)+card(50,110,200,42,INK)+write(112,137,'Continue','#000',18);
