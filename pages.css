@@ -54,6 +54,9 @@ dd{margin:0;color:var(--soft)}
 .firm{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
 .firm img{width:100%;height:auto;display:block}
 
+.skills{margin-top:clamp(40px,6vw,80px)}
+.skills h3{font-size:clamp(24px,2.4vw,32px)}
+
 .doc{display:grid;gap:clamp(36px,5vw,60px)}
 .doc section{display:grid;gap:14px}
 .doc h2{font-size:clamp(25px,2.6vw,34px)}
