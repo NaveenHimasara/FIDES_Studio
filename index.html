@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>FIDES Studio</title>
 <meta name="claude:search" content="Front page of a website for FIDES Studio, a shared live whiteboard with an AI member. Black page that opens on a hand-drawn example board; visitors draw on it, drag it, or press steps to move across it. Also a two-device drawing demo, steps to join, questions and a footer. Landing page, product home page, marketing site template.">
-<meta name="description" content="FIDES Studio is a shared live whiteboard with an AI on the team. Sketch, write and plan together, and ask FIDES for help on the board.">
+<meta name="description" content="FIDES Studio is a live whiteboard with an AI on the team. Plan your day, study, write notes and stories, and ask FIDES for help on the board.">
 <meta property="og:title" content="FIDES Studio">
 <meta property="og:description" content="A shared whiteboard with an AI on the team. Built by Dimension Editors.">
 <meta property="og:image" content="https://naveenhimasara.github.io/FIDES_Studio/img/share.png">
@@ -118,11 +118,6 @@ h3{font:500 23px/1.2 var(--display);margin-bottom:8px}
 .prices li:last-child b{font-size:clamp(28px,2.7vw,38px);line-height:1.55;white-space:nowrap}
 .prices p{font-size:16px}
 
-/* ---------- Company ---------- */
-#about{border-top:1px solid var(--line);background:var(--panel)}
-#about .two{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
-#about img{width:min(100%,360px);height:auto;display:block;margin-inline:auto}
-
 /* ---------- Questions ---------- */
 #questions{border-top:1px solid var(--line)}
 #questions .two{align-items:start}
@@ -143,13 +138,15 @@ details p{padding-bottom:24px}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 footer{border-top:1px solid var(--line);padding:36px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-footer nav{margin:0;flex-wrap:wrap;gap:4px 28px}
+footer nav{display:flex;margin:0;flex-wrap:wrap;gap:4px 28px}
+footer nav a{color:var(--ink)}
 
 /* ---------- Phone and tablet: the board is a box of its own, everything else scrolls ---------- */.by{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:16px}
 .by img{width:34px;height:auto}
 
 @media(max-width:900px){
   header nav,.shade,#map{display:none}
+  footer nav a{display:inline-flex;align-items:center;min-height:44px}
   header .wrap{justify-content:space-between;gap:12px}
   #stage{height:auto;display:flex;flex-direction:column;gap:10px;padding:82px 20px 44px}
   #steps,#tools,#says{position:static;width:100%;margin:0}
@@ -165,8 +162,7 @@ footer nav{margin:0;flex-wrap:wrap;gap:4px 28px}
   #says{align-items:start;margin-top:14px}
   #says section{width:100%;gap:14px}
   #says p{font-size:16px}
-  .two,.steps,#about .two{grid-template-columns:minmax(0,1fr)}
-  #about img{width:190px;margin:0}
+  .two,.steps{grid-template-columns:minmax(0,1fr)}
   .prices{grid-template-columns:minmax(0,1fr)}
   .prices li,.prices li+li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 16px;padding:16px 0;border-left:0}
   .prices li+li{border-top:1px solid var(--line)}
@@ -190,7 +186,7 @@ footer nav{margin:0;flex-wrap:wrap;gap:4px 28px}
   <a class="logo" href="#tour" aria-label="FIDES Studio home">
     <svg viewBox="0 0 30 30" fill="none" stroke-linecap="round" stroke-width="2.6" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="7" stroke="#f5f5f3"/><path d="M8 19c3-10 6-10 6-4s3 6 8-5" stroke="#ff7657"/></svg>
     <span>FIDES Studio</span></a>
-  <nav aria-label="Main"><a href="#tour">The board</a><a href="#devices">Devices</a><a href="#join">How to join</a><a href="#plans">Plans</a><a href="#about">About</a><a class="wide" href="#questions">Questions</a></nav>
+  <nav aria-label="Main"><a href="#tour">The board</a><a href="#devices">Devices</a><a href="#join">How to join</a><a href="#plans">Plans</a><a href="about.html">About</a><a class="wide" href="#questions">Questions</a></nav>
   <div class="end"><a class="login" href="login.html">Log in</a><a class="btn main" href="login.html#create">Create account</a></div>
 </div></header>
 
@@ -201,7 +197,7 @@ footer nav{margin:0;flex-wrap:wrap;gap:4px 28px}
   <div id="says">
     <section class="on">
       <h1>A shared whiteboard with an AI on the team</h1>
-      <p>Sketch, write and plan on one live board. FIDES is on it with you: she answers next to your drawing and remembers what the project decided.</p>
+      <p>Plan your day, study, write and sketch on one live board, alone or with a group. FIDES is on it with you: she answers beside your work and remembers each project.</p>
       <div class="row"><a class="btn main" href="login.html#create">Create account</a><button class="btn ghost" id="try">Try drawing</button></div>
     </section>
     <section>
@@ -251,22 +247,12 @@ footer nav{margin:0;flex-wrap:wrap;gap:4px 28px}
 <section id="plans" class="band"><div class="wrap">
   <h2>Start free, pay when you need more</h2>
   <ul class="prices">
-    <li><h3>Free</h3><b>$0</b><p>Some help from FIDES</p></li>
-    <li><h3>Pro</h3><b>$20</b><p>a month, more help</p></li>
-    <li><h3>Ultra</h3><b>$100</b><p>a month, the most help</p></li>
+    <li><h3>Free</h3><b>$0</b><p>20 FIDES answers a month, 3 groups</p></li>
+    <li><h3>Pro</h3><b>$20</b><p>a month, with 400 FIDES answers and 6 groups</p></li>
+    <li><h3>Ultra</h3><b>$100</b><p>a month, with 2,000 FIDES answers and 12 groups</p></li>
     <li><h3>Enterprise</h3><b>Let’s talk</b><p>for universities and organisations</p></li>
   </ul>
   <a class="btn ghost" href="plans.html">Compare the plans</a>
-</div></section>
-
-<section id="about" class="band"><div class="wrap two">
-  <img src="img/dimension-editors.webp" width="626" height="640" alt="Dimension Editors logo: a smiling monkey face with sunglasses in purple and blue" loading="lazy">
-  <div class="stack">
-    <h2>Made for groups, by Dimension Editors</h2>
-    <p>Studio is a shared workspace where you and your friends plan, brainstorm and solve problems together, and ask FIDES for help right on the board.</p>
-    <p>Dimension Editors is an engineering and product development company in Sri Lanka. We design, prototype and build real products, and Studio is where ideas like those can start.</p>
-    <div class="row"><a class="btn main" href="login.html#create">Create a group</a><a class="btn ghost" href="about.html">About Studio and our company</a></div>
-  </div>
 </div></section>
 
 <section id="questions" class="band"><div class="wrap two">
@@ -274,7 +260,8 @@ footer nav{margin:0;flex-wrap:wrap;gap:4px 28px}
   <div>
     <details open><summary>Who is FIDES?</summary><p>FIDES is the AI member of your board. She reads what is there, answers questions and keeps the project's memory.</p></details>
     <details><summary>Does Studio use my microphone?</summary><p>Not now. You write to FIDES on the board. If we add voice later, it will work only when you press the microphone button.</p></details>
-    <details><summary>Who can see my boards?</summary><p>A group's boards are for the members its leader has added. Work outside a group is private to your account. The <a href="privacy.html">Privacy page</a> explains what the AI receives.</p></details>
+    <details><summary>What can I use Studio for?</summary><p>Daily plans, study notes, stories, sketches and projects. You can write, draw, and add PDFs and pictures. Groups are there when you want to work with others.</p></details>
+    <details><summary>Who can see my boards?</summary><p>Your own work is private to your account. A group's boards are only for the members its leader has added. The <a href="privacy.html">Privacy page</a> explains what the AI receives.</p></details>
     <details><summary>Do I need to install anything?</summary><p>No. Studio is a web page. Log in from the browser on your laptop or phone.</p></details>
     <details><summary>Do I need a special pen?</summary><p>No. A phone with a pen feels closest to paper, but a finger or a mouse works too.</p></details>
     <details><summary>Can I use Studio without an account?</summary><p>No. Your account is what keeps your boards yours, so you log in before opening one.</p></details>
