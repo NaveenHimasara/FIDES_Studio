@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FIDES Studio</title>
+<meta name="claude:search" content="Front page of a website for FIDES Studio, a shared live whiteboard with an AI member. Black page that opens on a hand-drawn example board; visitors draw on it, drag it, or press steps to move across it. Also a two-device drawing demo, steps to join, questions and a footer. Landing page, product home page, marketing site template.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600&family=Shantell+Sans:wght@400;500&display=swap">
+<style>
+/* ---------- Colours and fonts: change them here ---------- */
+:root{
+  color-scheme:dark;
+  --bg:#000; --panel:#111214; --line:#2b2d31;
+  --ink:#f5f5f3; --soft:#a9abb0;
+  --fides:#ff7657;   /* FIDES */
+  --mate:#8ec5ff;    /* other people */
+  --display:"Funnel Display","Segoe UI",system-ui,sans-serif;
+  --text:"Funnel Sans","Segoe UI",system-ui,sans-serif;
+  --hand:"Shantell Sans","Segoe Print","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--text);overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--display);font-weight:500;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(35px,4.5vw,66px)}
+h2{font-size:clamp(31px,3.8vw,54px)}
+p{color:var(--soft);max-width:34em;text-wrap:pretty}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--mate);outline-offset:3px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;border:1px solid transparent;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn.main{background:var(--ink);color:#000}
+.btn.main:hover{background:#fff}
+.btn.ghost{background:#000;border-color:#4a4d53;color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+
+/* ---------- Top bar ---------- */
+header{position:fixed;inset:0 0 auto;z-index:10;background:#000;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:32px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:600 20px var(--display);text-decoration:none;white-space:nowrap}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:28px;margin-right:auto}
+nav a{text-decoration:none;color:var(--soft);padding:10px 0}
+nav a:hover{color:var(--ink)}
+header .btn{min-height:44px;padding:0 16px}
+.login{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;padding:0 4px;white-space:nowrap}
+.login:hover{text-decoration:underline;text-underline-offset:4px}
+header .end{display:flex;gap:18px;align-items:center}
+
+/* ---------- The board: scrolls with the page, has its own controls ---------- */
+#stage{position:relative;height:100vh;height:max(100svh,660px);overflow:hidden}
+#board{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#board.draw{cursor:crosshair}#board.move{cursor:grab}#board.move:active{cursor:grabbing}
+#board.touch{touch-action:none}
+#board text{font-family:var(--hand);user-select:none}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000 34%,transparent 47%)}
+.pen{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ani{stroke-dasharray:1;animation:draw .7s ease-out backwards}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}15%{opacity:1}to{stroke-dashoffset:0}}
+#says{position:absolute;inset:68px 0 0;display:grid;align-items:center;pointer-events:none;width:min(1240px,100% - 40px);margin-inline:auto}
+#says section{grid-area:1/1;width:min(41%,510px);display:grid;gap:22px;opacity:0;transition:opacity .3s}
+#says section.on{opacity:1}
+#says section.on .btn{pointer-events:auto}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#steps{position:absolute;left:0;right:0;bottom:24px;width:min(1240px,100% - 40px);margin-inline:auto;display:flex;pointer-events:none}
+.seg{display:flex;background:#000;border:1px solid #4a4d53;border-radius:8px;overflow:hidden;pointer-events:auto}
+.seg button{background:none;border:0;border-left:1px solid var(--line);color:var(--soft);min-height:44px;padding:0 15px;white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button:hover:not(:disabled){color:var(--ink);background:#1b1d20}
+.seg button:disabled{color:#686b71;cursor:default}
+.seg [aria-pressed=true],.seg [aria-pressed=true]:hover{background:var(--ink);color:#000;font-weight:600}
+.seg button:focus-visible{outline-offset:-3px}
+#tools{position:absolute;right:24px;bottom:24px;display:flex;align-items:flex-end;gap:12px}
+#tools>div{display:grid;gap:8px;justify-items:end}
+#hint{font-size:15px;color:var(--ink);background:#000;padding:2px 8px;border-radius:4px}
+.clear{background:none;border:0;color:var(--ink);min-height:44px;padding:0;text-decoration:underline;text-underline-offset:4px}
+#turn{transition:opacity .4s}#turn.gone{opacity:0}
+#pencil{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translate(26px,-14px)}}
+#map{cursor:pointer;width:168px;height:105px;background:#000;border:1px solid var(--line);border-radius:8px;display:block}
+#map .stop{fill:#2b2d31}
+#map .stop:hover{fill:#4a4d53}
+
+/* ---------- Two devices ---------- */
+.band{padding-block:clamp(72px,10vw,136px)}
+#devices{border-top:1px solid var(--line);background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(32px,5vw,80px);align-items:center}
+.stack{display:grid;gap:20px;justify-items:start}
+.rig{position:relative;padding:0 6% 9% 0}
+.lap{border:10px solid #2a2c30;border-bottom-width:14px;border-radius:16px 16px 0 0;background:#000;box-shadow:inset 0 0 0 1px #000}
+.base{height:16px;margin-inline:-4%;border-radius:2px 2px 14px 14px;background:linear-gradient(#5b5e65,#303238)}
+.phone{position:absolute;right:0;bottom:0;width:47%;border:7px solid #d5d7da;border-radius:20px;background:#000;overflow:hidden;box-shadow:0 0 0 1px #000,-14px 18px 0 rgb(0 0 0/.45)}
+.rig svg{display:block;width:100%;aspect-ratio:16/9;cursor:crosshair}
+.phone svg{touch-action:none}
+.rig text{font-family:var(--hand);user-select:none}
+
+/* ---------- Joining ---------- */
+.steps{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.steps svg{width:100%;aspect-ratio:3/2;border:1px solid var(--line);border-radius:12px;display:block;margin-bottom:22px;background:#08090a}
+.steps text{font-family:var(--hand)}
+h3{font:500 23px/1.2 var(--display);margin-bottom:8px}
+
+/* ---------- Questions ---------- */
+#questions{border-top:1px solid var(--line)}
+#questions .two{align-items:start}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font:500 20px/1.3 var(--display)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--soft)}
+details[open] summary::after{content:"\2212"}
+details p{padding-bottom:24px}
+
+/* ---------- Last call and footer ---------- */
+#start{border-top:1px solid var(--line);background:#000 radial-gradient(#33363b 1.2px,transparent 1.4px) center/28px 28px;text-align:center}
+#start .wrap{display:grid;justify-items:center;gap:26px}
+#start h2{font-size:clamp(38px,6.6vw,92px);background:#000;padding:.08em .25em}
+#start p{background:#000;padding:4px 12px}
+.ring{position:relative;padding:26px 44px}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+footer{border-top:1px solid var(--line);padding:36px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer nav{margin:0;flex-wrap:wrap;gap:4px 28px}
+
+@media(max-width:900px){
+  header nav{display:none}
+  header .wrap{justify-content:space-between;gap:12px}
+  .shade{background:linear-gradient(0deg,#000 400px,transparent 460px)}
+  #stage{height:max(100svh,760px)}
+  #says{align-items:end;padding-bottom:84px}
+  #says section{width:100%;gap:14px;align-self:end;min-height:310px;align-content:start}
+  #says p{font-size:16px}
+  #map{display:none}
+  #tools{right:20px;left:20px;bottom:404px}#tools>div{width:100%;justify-items:start}
+  #steps{bottom:20px}#steps .seg{width:100%}#steps button{flex:auto;padding:0 6px;font-size:16px}
+  .two,.steps{grid-template-columns:minmax(0,1fr)}
+  .steps li{max-width:520px}
+}
+@media(max-width:420px){.logo span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ani,#pencil{animation:none}#says section{transition:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#tour" aria-label="FIDES Studio home">
+    <svg viewBox="0 0 30 30" fill="none" stroke-linecap="round" stroke-width="2.6" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="7" stroke="#f5f5f3"/><path d="M8 19c3-10 6-10 6-4s3 6 8-5" stroke="#ff7657"/></svg>
+    <span>FIDES Studio</span></a>
+  <nav aria-label="Main"><a href="#tour">The board</a><a href="#devices">Devices</a><a href="#join">How to join</a><a href="#questions">Questions</a></nav>
+  <div class="end"><a class="login" href="login.html">Log in</a><a class="btn main" href="login.html#create">Create account</a></div>
+</div></header>
+
+<main>
+<div id="tour"><div id="stage">
+  <svg id="board" role="img" aria-label="Example board: a hand-drawn bike light, a question about battery life answered by FIDES, a list of decisions, and a speaker crossed out by FIDES"></svg>
+  <div class="shade"></div>
+  <div id="says">
+    <section class="on">
+      <h1>A shared whiteboard with an AI on the team</h1>
+      <p>Sketch, write and plan on one live board. FIDES is on it with you: she answers next to your drawing and remembers what the project decided.</p>
+      <div class="row"><a class="btn main" href="login.html#create">Create account</a><button class="btn ghost" id="try">Try drawing</button></div>
+    </section>
+    <section>
+      <h2>Start with a rough sketch</h2>
+      <p>Draw with a pen, a finger or a mouse. Everyone on the board sees each line, so a teammate can circle a problem while you are still drawing.</p>
+    </section>
+    <section>
+      <h2>Ask FIDES beside the drawing</h2>
+      <p>Put the question where the problem is. The answer lands on the same board, next to the sketch it belongs to, not in a separate chat window.</p>
+    </section>
+    <section>
+      <h2>Come back and nothing is lost</h2>
+      <p>FIDES keeps a memory for each project. Next time you open the board, she knows what is decided and what is still open. Drop an idea and she crosses it out with the reason, leaving your drawing underneath.</p>
+    </section>
+  </div>
+  <div id="steps"><div class="seg" role="group" aria-label="Move across the board">
+    <button aria-pressed="true">Overview</button><button aria-pressed="false">Sketch</button><button aria-pressed="false">Ask FIDES</button><button aria-pressed="false">Memory</button>
+  </div></div>
+  <div id="tools">
+    <div><span id="hint" role="status"></span>
+      <div class="seg" role="group" aria-label="Board tools"><button id="t-draw" aria-pressed="false">Draw</button><button id="t-move" aria-pressed="false">Move</button><button id="undo" disabled>Undo</button><button id="wipe" disabled>Clear</button></div></div>
+    <svg id="map" viewBox="0 0 1600 1000" aria-hidden="true"></svg>
+  </div>
+</div></div>
+
+<section id="devices" class="band"><div class="wrap two">
+  <div class="stack">
+    <h2>Draw on the phone, see it on the laptop</h2>
+    <p>One board, open on every screen. Try it here: draw on the phone and watch the laptop.</p>
+    <button class="clear" id="wipe2">Clear the drawing</button>
+  </div>
+  <div class="rig">
+    <div class="lap"><svg class="pad" viewBox="0 0 640 360" aria-label="Laptop showing the board"></svg></div><div class="base"></div>
+    <div class="phone"><svg class="pad" viewBox="0 0 640 360" aria-label="Phone showing the same board"></svg></div>
+  </div>
+</div></section>
+
+<section id="join" class="band"><div class="wrap">
+  <h2>From sign-up to first sketch</h2>
+  <ol class="steps">
+    <li><svg id="s1" viewBox="0 0 300 200" aria-hidden="true"></svg><h3>Create your account</h3><p>Register with an email address or a username.</p></li>
+    <li><svg id="s2" viewBox="0 0 300 200" aria-hidden="true"></svg><h3>Open a board</h3><p>Each project gets its own board, its own notes and its own memory.</p></li>
+    <li><svg id="s3" viewBox="0 0 300 200" aria-hidden="true"></svg><h3>Work with FIDES</h3><p>Draw your idea, then ask her about it on the board.</p></li>
+  </ol>
+</div></section>
+
+<section id="questions" class="band"><div class="wrap two">
+  <h2>Questions</h2>
+  <div>
+    <details open><summary>Who is FIDES?</summary><p>FIDES is the AI member of your board. She reads what is there, answers questions and keeps the project's memory.</p></details>
+    <details><summary>Do I need to install anything?</summary><p>No. Studio is a web page. Log in from the browser on your laptop or phone.</p></details>
+    <details><summary>Do I need a special pen?</summary><p>No. A phone with a pen feels closest to paper, but a finger or a mouse works too.</p></details>
+    <details><summary>Can I use Studio without an account?</summary><p>No. Your account is what keeps your boards yours, so you log in before opening one.</p></details>
+  </div>
+</div></section>
+
+<section id="start" class="band"><div class="wrap">
+  <h2>Your first board is empty</h2>
+  <p>Bring the idea you keep explaining with your hands.</p>
+  <div class="ring"><svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M30 14C80-2 180 2 194 34S120 82 60 76 0 50 10 30 60 4 130 6" fill="none" stroke="#ff7657" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><a class="btn main" href="login.html#create">Create account</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#tour">FIDES Studio</a>
+  <nav aria-label="Footer"><a href="#tour">The board</a><a href="#devices">Devices</a><a href="#join">How to join</a><a href="#questions">Questions</a></nav>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), INK='#f5f5f3', MATE='#8ec5ff', FIDES='#ff7657';
+
+/* ---- Hand-drawn shapes ---- */
+let seed=7; const j=n=>((seed=(seed*16807)%2147483647)/2147483647-.5)*2*n;
+const smooth=p=>{ if(p.length<2) return `M${p[0]}l.1 0`;
+  let d=`M${p[0]}`; for(let i=1;i<p.length-1;i++) d+=`Q${p[i]} ${(p[i][0]+p[i+1][0])/2},${(p[i][1]+p[i+1][1])/2}`;
+  return d+`L${p.at(-1)}`; };
+const L=(a,b,c,d)=>`M${a+j(2)} ${b+j(2)}Q${(a+c)/2+j(5)} ${(b+d)/2+j(5)} ${c+j(2)} ${d+j(2)}`;
+const R=(x,y,w,h)=>[L(x-3,y,x+w+3,y),L(x+w,y-3,x+w,y+h+3),L(x+w+3,y+h,x-3,y+h),L(x,y+h+3,x,y-3)];
+const E=(x,y,a,b)=>{const p=[];for(let t=-.3;t<6.3;t+=.35)p.push([x+Math.cos(t)*(a+j(1.6)),y+Math.sin(t)*(b+j(1.6))]);return smooth(p)};
+const arrow=(a,b,q,r,c,d)=>{const t=Math.atan2(d-r,c-q),h=s=>`L${c-18*Math.cos(t+s)} ${d-18*Math.sin(t+s)}`;
+  return `M${a} ${b}Q${q} ${r} ${c} ${d}M${c} ${d}${h(.5)}M${c} ${d}${h(-.5)}`};
+let n=0;
+const pen=(ds,c=INK,w=4)=>[ds].flat().map(d=>`<path class="pen ani" pathLength="1" style="animation-delay:${(n++*.055).toFixed(2)}s" stroke="${c}" stroke-width="${w}" d="${d}"/>`).join('');
+const write=(x,y,lines,c=INK,s=26)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${s}">${[lines].flat().map((t,i)=>`<tspan x="${x}" dy="${i?s*1.4:0}">${t}</tspan>`).join('')}</text>`;
+const card=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c}"/>`;
+const cursor=(x,y,name,c)=>`<g transform="translate(${x} ${y})"><path d="M0 0l7 27 7-11 13-3z" fill="${c}" stroke="#000" stroke-width="2"/><rect x="20" y="24" width="${name.length*13+22}" height="34" rx="6" fill="${c}"/><text x="31" y="48" font-size="21" fill="#000">${name}</text></g>`;
+
+/* ---- What is on the example board (1600 x 1000) ---- */
+const world=
+  // bike light sketch
+  write(110,150,'Bike light',INK,50)+
+  pen([...R(200,290,270,140),E(482,360,28,78),E(482,360,15,52),L(232,308,232,412),L(254,308,254,412),L(276,308,276,412),E(375,284,38,9),
+       L(525,328,650,272),L(530,360,690,358),L(525,392,650,452),
+       L(300,432,300,482),L(370,432,370,482),E(335,528,62,54),E(335,528,38,31)])+
+  pen(R(204,382,24,13),INK,3)+
+  pen([L(200,245,470,245),L(200,234,200,256),L(470,234,470,256)],'#a9abb0',2.5)+write(296,230,'92 mm','#c9cbd0')+
+  write(424,556,['strap fits','22 to 32 mm bars'],'#c9cbd0')+
+  pen([E(215,389,44,30),L(186,414,146,474)],MATE)+write(50,508,'seal for rain',MATE)+
+  // question and answer
+  pen(arrow(590,205,700,110,830,170),'#a9abb0',3)+
+  card(850,110,280,170,MATE)+write(872,162,['How long does it','run on one charge?'],'#000')+
+  card(1190,200,320,230,FIDES)+write(1214,252,['1,200 mAh at 300 mA','is about 4 hours.','At half the current,','about 8 hours.'],'#000')+
+  pen(arrow(1138,190,1170,190,1200,196),INK,3)+
+  pen([...R(880,350,160,70),...R(1042,372,12,26),L(912,366,912,404),L(942,366,942,404),L(972,366,972,404)])+write(880,460,'1,200 mAh')+
+  // decisions
+  pen(arrow(1330,440,1330,520,1170,600),'#a9abb0',3)+
+  `<rect x="740" y="575" width="430" height="350" rx="10" fill="#17181b" stroke="#4a4d53" stroke-width="2"/>`+
+  write(770,632,'Decided so far',INK,34)+
+  [['Strap, 22 to 32 mm',1],['1,200 mAh battery',1],['USB-C, sealed',1],['Button size with gloves',0]].map(([t,ok],i)=>{const y=690+i*58;
+    return pen(R(772,y-20,24,24),'#a9abb0',2.5)+(ok?pen(`M777 ${y-10}l8 10 18-28`,MATE):'')+write(818,y,t,ok?INK:FIDES)}).join('')+
+  card(1215,690,300,170,FIDES)+write(1238,740,['Button size is still','open. Shall I sketch','three options?'],'#000')+
+  // a dropped idea, crossed out by FIDES
+  pen([...R(1225,590,110,64),E(1262,622,18,18),L(1296,606,1318,606),L(1296,622,1318,622)])+pen([L(1212,580,1348,664),L(1348,580,1212,664)],'#ff3b3b',6)+write(1366,618,['Speaker:','not in v1'],'#ff6b6b')+
+  cursor(140,545,'Maya',MATE)+cursor(640,500,'Tom',INK)+cursor(1470,455,'FIDES',FIDES);
+
+const board=$('#board'), map=$('#map');
+board.innerHTML=`<defs><pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.7" fill="#34373c"/></pattern></defs>
+  <g id="cam"><rect x="-3000" y="-3000" width="8000" height="8000" fill="url(#dots)"/>${world}<g id="turn"><rect x="60" y="660" width="600" height="250" rx="16" fill="none" stroke="#8d9096" stroke-width="3" stroke-dasharray="14 12"/>${write(96,722,'Your turn: draw here',INK,38)}
+    <g transform="translate(0 46)"><path class="pen" stroke="${FIDES}" stroke-width="5" d="M110 840C150 760 190 770 200 815S250 870 290 800S350 770 380 820"/>
+    <g id="pencil"><path d="M380 820l10-34 74-74 24 24-74 74z" fill="${INK}"/><path d="M380 820l10-34 24 24z" fill="${FIDES}"/></g></g></g><g id="mine"></g></g>`;
+
+/* ---- Camera: each stop is a part of the board (x, y, width, height) ---- */
+const stops=[[20,70,1520,880],[30,80,710,540],[820,80,720,400],[720,555,820,390]];
+map.innerHTML=stops.slice(1).map(([x,y,w,h],i)=>`<rect class="stop" data-i="${i+1}" x="${x}" y="${y}" width="${w}" height="${h}" rx="24"/>`).join('')+`<rect id="eye" fill="none" stroke="${INK}" stroke-width="12" rx="20" pointer-events="none"/>`;
+const cam=$('#cam'), eye=$('#eye'), says=[...document.querySelectorAll('#says section')], tabs=[...document.querySelectorAll('#steps button')];
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let view=[1,0,0], at=0, run=0;            // view = [zoom, x, y]; at = current stop, or -1 after the visitor moves the board
+const area=()=>{const W=board.clientWidth,H=board.clientHeight; return W>900?{x:W*.46,y:88,w:W*.52,h:H-210}:{x:14,y:80,w:W-28,h:H-570}};
+const fit=([x,y,w,h])=>{const a=area(),k=Math.min(a.w/w,a.h/h); return [k,a.x+a.w/2-(x+w/2)*k,a.y+a.h/2-(y+h/2)*k]};
+const show=v=>{ const a=area(),k=v[0], lim=(o,c,max)=>c-Math.min(max,Math.max(0,(c-o)/k))*k;
+  view=[k,lim(v[1],a.x+a.w/2,1600),lim(v[2],a.y+a.h/2,1000)];
+  cam.setAttribute('transform',`translate(${view[1]} ${view[2]}) scale(${k})`);
+  eye.setAttribute('x',(a.x-view[1])/k);eye.setAttribute('y',(a.y-view[2])/k);eye.setAttribute('width',a.w/k);eye.setAttribute('height',a.h/k); };
+const fly=to=>{ cancelAnimationFrame(run); if(calm.matches) return show(to);
+  const from=view, t0=performance.now(); const step=now=>{ let t=Math.min(1,Math.max(0,(now-t0)/750)); const e=t*t*(3-2*t);
+    show(from.map((v,i)=>v+(to[i]-v)*e)); if(t<1) run=requestAnimationFrame(step) }; run=requestAnimationFrame(step); };
+const go=i=>{ at=i; fly(fit(stops[i])); says.forEach((s,q)=>{s.classList.toggle('on',q===i);s.inert=q!==i}); tabs.forEach((b,q)=>b.setAttribute('aria-pressed',q===i)) };
+tabs.forEach((b,i)=>b.onclick=()=>go(i));
+says.forEach((s,q)=>s.inert=q>0);
+new ResizeObserver(()=>{cancelAnimationFrame(run);show(at<0?view:fit(stops[at]))}).observe(board); show(fit(stops[0]));
+const loose=()=>{cancelAnimationFrame(run);at=-1;tabs.forEach(b=>b.setAttribute('aria-pressed',false))};
+map.onclick=e=>{ if(e.target.dataset.i) return go(+e.target.dataset.i);
+  const r=map.getBoundingClientRect(),a=area(),k=view[0]; loose();
+  fly([k,a.x+a.w/2-(e.clientX-r.left)/r.width*1600*k,a.y+a.h/2-(e.clientY-r.top)/r.height*1000*k]) };
+
+/* ---- Tools. A mouse starts on Draw; a touch screen starts on none, so a finger scrolls the page ---- */
+const finger=matchMedia('(hover:none)').matches; let tool;
+const pick=t=>{ tool=t; board.setAttribute('class',t?t+' touch':'');
+  $('#t-draw').setAttribute('aria-pressed',t==='draw'); $('#t-move').setAttribute('aria-pressed',t==='move');
+  $('#hint').textContent=t==='draw'?(finger?'Draw with your finger. Tap Draw again to stop.':'Press and drag to draw on the board'):t==='move'?(finger?'Drag the board. Tap Move again to stop.':'Drag to move around the board'):'Tap Draw to sketch on this board'; };
+$('#t-draw').onclick=()=>pick(finger&&tool==='draw'?'':'draw');
+$('#t-move').onclick=()=>pick(finger&&tool==='move'?'':'move');
+$('#try').onclick=()=>{pick('draw');loose();fly(fit([30,560,680,380]))};
+pick(finger?'':'draw');
+let grab; board.addEventListener('pointerdown',e=>{ if(tool!=='move'||e.button) return; e.preventDefault(); board.setPointerCapture(e.pointerId); loose(); grab=[e.clientX-view[1],e.clientY-view[2]] });
+board.addEventListener('pointermove',e=>{ if(grab) show([view[0],e.clientX-grab[0],e.clientY-grab[1]]) });
+for(const x of ['pointerup','pointercancel']) board.addEventListener(x,()=>grab=null);
+
+/* ---- Drawing ---- */
+const path=(d,c,w)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','pen');p.setAttribute('stroke',c);p.setAttribute('stroke-width',w);p.setAttribute('d',d);return p};
+const drawOn=(el,spot,targets,c,w,may,done)=>{
+  let pts,lines;
+  el.addEventListener('pointerdown',e=>{ if(e.button||!may(e)) return;
+    e.preventDefault(); el.setPointerCapture(e.pointerId); pts=[spot(e)]; lines=targets.map(t=>t.appendChild(path(smooth(pts),c,w))); done?.() });
+  el.addEventListener('pointermove',e=>{ if(!pts) return; pts.push(spot(e)); const d=smooth(pts); lines.forEach(l=>l.setAttribute('d',d)) });
+  for(const x of ['pointerup','pointercancel']) el.addEventListener(x,()=>pts=null);
+};
+const mine=$('#mine');
+const count=()=>{ $('#undo').disabled=$('#wipe').disabled=!mine.childElementCount; $('#turn').classList.toggle('gone',!!mine.childElementCount) };
+drawOn(board,e=>{const r=board.getBoundingClientRect();return [(e.clientX-r.left-view[1])/view[0],(e.clientY-r.top-view[2])/view[0]]},[mine],INK,5,()=>tool==='draw',count);
+$('#undo').onclick=()=>{mine.lastChild?.remove();count()};
+$('#wipe').onclick=()=>{mine.textContent='';count()};
+
+const pads=[...document.querySelectorAll('.pad')];
+const still=(d,c,w)=>[d].flat().map(q=>`<path class="pen" stroke="${c}" stroke-width="${w}" d="${q}"/>`).join('');
+const same=still([...R(70,70,150,96),L(70,70,145,22),L(145,22,220,70),...R(128,112,34,54)],INK,5)+still([E(300,62,26,26),arrow(330,98,370,130,420,130)],MATE,5)+write(250,190,'morning sun this side',MATE,30);
+pads.forEach(p=>p.innerHTML=`<rect width="640" height="360" fill="url(#dots)"/>${same}<g></g>`);
+const layers=pads.map(p=>p.lastElementChild);
+pads.forEach((p,i)=>drawOn(p,e=>{const r=p.getBoundingClientRect();return [(e.clientX-r.left)/r.width*640,(e.clientY-r.top)/r.height*360]},layers,FIDES,6,e=>i===1||e.pointerType!=='touch'));
+$('#wipe2').onclick=()=>layers.forEach(l=>l.textContent='');
+
+/* ---- Pictures for the three steps ---- */
+$('#s1').innerHTML=still(R(50,45,200,42),INK,3)+write(64,73,'you@example.com','#c9cbd0',18)+card(50,110,200,42,INK)+write(112,137,'Continue','#000',18);
+$('#s2').innerHTML=still([...R(35,40,100,70),...R(165,40,100,70),...R(35,130,100,40)],'#74777e',3)+still([...R(165,130,100,40),L(215,140,215,160),L(205,150,225,150)],MATE,3)+still([E(70,75,18,18),L(95,62,120,62),L(95,78,115,78),L(180,95,205,60),L(205,60,222,82),L(222,82,250,55)],INK,3);
+$('#s3').innerHTML=still([E(85,95,42,42),L(85,95,85,66),L(85,95,106,106)],INK,3)+still(arrow(135,90,150,82,166,84),'#a9abb0',3)+card(174,55,100,82,FIDES)+write(186,84,['Try a','bigger dial'],'#000',15);
+
+}
+</script>
+</body>
+</html>

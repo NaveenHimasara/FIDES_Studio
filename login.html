@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Log in to FIDES Studio</title>
+<meta name="claude:search" content="Login and registration page template for FIDES Studio, a shared whiteboard with an AI member. Black dotted board with one form that switches between log in and create account, a coral FIDES note that points at the active field, and a hand-drawn door or blank board beside it. Sign-in, sign-up page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600&family=Shantell+Sans:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000; --line:#2b2d31; --ink:#f5f5f3; --soft:#a9abb0; --fides:#ff7657; --mate:#8ec5ff; --bad:#ff8f8f;
+  --display:"Funnel Display","Segoe UI",system-ui,sans-serif;
+  --text:"Funnel Sans","Segoe UI",system-ui,sans-serif;
+  --hand:"Shantell Sans","Segoe Print","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr;color:var(--ink);font:17px/1.5 var(--text);overflow-x:clip;
+  background:#000 radial-gradient(#2c2f33 1.2px,transparent 1.4px) center/28px 28px}
+a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--mate);outline-offset:3px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+header{background:#000;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:600 20px var(--display);text-decoration:none}
+.logo svg{width:30px;height:30px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none}
+.back:hover{color:var(--ink)}
+
+main{display:grid;grid-template-columns:400px 250px minmax(0,1fr);gap:28px;align-items:center;padding-block:48px}
+form{background:#000;display:grid;gap:20px;padding:8px 0;position:relative}
+h1{margin:0;font:500 clamp(34px,4vw,48px)/1.05 var(--display);letter-spacing:-.02em}
+.sub{margin:-8px 0 4px;color:var(--soft)}
+.link{background:none;border:0;padding:0;min-height:32px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+label{font-weight:500}
+.field{display:grid;gap:8px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top .link{font-size:15px;color:var(--soft)}
+.box{position:relative}
+input{width:100%;height:52px;padding:0 16px;border-radius:8px;border:1px solid #6a6d74;background:#0d0e10;color:var(--ink);font-size:17px}
+input:hover{border-color:#94979d}
+input:focus{outline:2px solid var(--fides);outline-offset:0;border-color:transparent}
+input[aria-invalid=true]{border-color:var(--bad)}
+#pass{padding-right:76px}
+#eye{position:absolute;right:4px;top:4px;height:44px;padding:0 12px;border:0;background:none;color:var(--soft);border-radius:6px}
+#eye:hover{color:var(--ink)}
+.err{color:var(--bad);font-size:15px;margin:0}
+.err:empty{display:none}
+#send{height:52px;border:0;border-radius:8px;background:var(--ink);color:#000;font-weight:600}
+#send:hover{background:#fff}
+#said{margin:0;border:1px solid #4a4d53;border-radius:8px;padding:12px 16px}
+#said:empty{display:none}
+
+/* FIDES stands beside the field you are filling in */
+#lane{align-self:stretch;position:relative}
+#fides{position:absolute;left:0;top:0;width:100%;transition:transform .35s cubic-bezier(.3,.8,.3,1)}
+#fides svg{position:absolute;left:0;top:0;width:26px;height:32px}
+#fides div{margin:26px 0 0 20px;background:var(--fides);color:#000;border-radius:6px;padding:12px 16px 14px;font:400 17px/1.4 var(--hand)}
+#fides b{display:block;font-weight:500;font-size:15px}
+#art svg{display:block;width:100%;max-height:68vh}
+#art text{font-family:var(--hand)}
+.pen{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:draw .6s ease-out backwards}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}15%{opacity:1}to{stroke-dashoffset:0}}
+
+@media(max-width:1080px){main{grid-template-columns:minmax(0,400px) minmax(0,250px);justify-content:center}#art{display:none}}
+@media(max-width:720px){
+  main{grid-template-columns:minmax(0,440px);align-content:start;gap:20px;padding-block:32px}
+  #fides{position:relative;transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){.pen{animation:none}#fides{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 30 30" fill="none" stroke-linecap="round" stroke-width="2.6" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="7" stroke="#f5f5f3"/><path d="M8 19c3-10 6-10 6-4s3 6 8-5" stroke="#ff7657"/></svg>FIDES Studio</a>
+  <a class="back" href="index.html">Back to home</a>
+</div></header>
+
+<main class="wrap">
+  <form id="form" novalidate>
+    <h1 id="title">Log in</h1>
+    <p class="sub"><span id="ask">New to Studio?</span> <button type="button" class="link" id="swap">Create an account</button></p>
+    <div class="field" id="f-name" hidden>
+      <label for="name">Your name</label>
+      <input id="name" name="name" autocomplete="name" maxlength="40" aria-describedby="e-name">
+      <p class="err" id="e-name"></p>
+    </div>
+    <div class="field">
+      <label for="user">Email or username</label>
+      <input id="user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120" aria-describedby="e-user">
+      <p class="err" id="e-user"></p>
+    </div>
+    <div class="field">
+      <div class="top"><label for="pass">Password</label><button type="button" class="link" id="lost">Forgot password?</button></div>
+      <div class="box"><input id="pass" name="password" type="password" autocomplete="current-password" maxlength="200" aria-describedby="e-pass"><button type="button" id="eye" aria-label="Show password">Show</button></div>
+      <p class="err" id="e-pass"></p>
+    </div>
+    <button id="send">Log in</button>
+    <p id="said" role="status"></p>
+  </form>
+  <div id="lane"><div id="fides"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M2 2l7 27 7-11 9-4z" fill="#ff7657" stroke="#000" stroke-width="1.5"/></svg><div aria-live="polite"><b>FIDES</b><span id="tip"></span></div></div></div>
+  <div id="art" aria-hidden="true"></div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s), INK='#f5f5f3', MATE='#8ec5ff', FIDES='#ff7657', DIM='#a9abb0';
+const name=$('#name'), user=$('#user'), pass=$('#pass'), lane=$('#lane');
+let making=false;
+
+/* ---- Pictures ---- */
+let n; const pen=(d,c=INK,w=5)=>`<path class="pen" pathLength="1" style="animation-delay:${(n++*.07).toFixed(2)}s" stroke="${c}" stroke-width="${w}" d="${d}"/>`;
+const say=(x,y,t,c=DIM,s=26)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${s}">${t}</text>`;
+const door=()=>`<svg viewBox="0 0 520 560">`+
+  `<path d="M172 84L348 80 352 462 170 464Z" fill="#17181b"/><path d="M170 464L352 462 470 540 110 542Z" fill="${FIDES}" opacity=".9"/><path d="M172 84L348 80 352 462 170 464Z" fill="${FIDES}"/>`+
+  `<path d="M172 84L84 48 80 520 170 464Z" fill="#000"/>`+
+  [`M168 468C170 340 169 200 172 80`,`M166 84C230 80 290 82 354 79`,`M349 74C351 200 350 330 353 466`,`M172 84C140 72 112 58 82 47`,`M84 44C82 200 83 370 80 524`,`M78 521C110 502 142 482 172 463`,`M104 292C98 284 110 278 114 287S108 302 104 292`,`M20 470C40 468 60 470 78 468`,`M354 464C400 462 450 465 500 462`].map(d=>pen(d)).join('')+
+  [`M212 150L306 146`,`M212 190L280 188`,`M214 238L304 236 305 306 213 308Z`,`M226 292L248 262 266 282 290 250`].map(d=>pen(d,'#000',5)).join('')+
+  say(372,150,'your boards')+pen('M424 166C420 200 396 214 362 218M376 204L360 218 378 230',DIM,3)+`</svg>`;
+const blank=()=>`<svg viewBox="0 0 520 560">`+
+  [`M52 96C190 90 330 94 470 91`,`M466 86C469 190 466 300 469 398`,`M474 394C330 398 190 393 50 397`,`M55 402C52 300 56 190 53 88`,`M150 398L104 520`,`M368 396L418 520`].map(d=>pen(d)).join('')+
+  say(92,160,'first idea goes here',INK,32)+pen('M100 300C130 220 170 214 182 264S232 320 262 250 316 220 338 262',FIDES,6)+
+  `<path d="M338 262l12-40 82-82 28 28-82 82z" fill="${INK}"/><path d="M338 262l12-40 28 28z" fill="${FIDES}"/></svg>`;
+
+/* ---- What FIDES says beside each field ---- */
+const tips={
+  log:{user:'Type the email or username you signed up with.',pass:'Capital letters matter here.'},
+  make:{name:'This is the name others see beside your cursor.',user:'Either one works. With an email you can reset a lost password.',pass:'8 characters or more. A short sentence is easy to remember.'}};
+let near=user;
+const place=()=>{ $('#tip').textContent=tips[making?'make':'log'][near.id];
+  $('#fides').style.transform=`translateY(${near.getBoundingClientRect().top-lane.getBoundingClientRect().top+20}px)` };
+[name,user,pass].forEach(f=>f.addEventListener('focus',()=>{near=f;place()}));
+new ResizeObserver(place).observe($('#form'));
+
+/* ---- Log in / create account, kept in the address: login.html#create ---- */
+const errs=()=>[name,user,pass].forEach(f=>{f.removeAttribute('aria-invalid');$('#e-'+f.id).textContent=''});
+const show=()=>{ making=location.hash==='#create'; errs(); $('#said').textContent='';
+  $('#title').textContent=$('#send').textContent=making?'Create account':'Log in';
+  document.title=making?'Create your FIDES Studio account':'Log in to FIDES Studio';
+  $('#ask').textContent=making?'Already have an account?':'New to Studio?'; $('#swap').textContent=making?'Log in':'Create an account';
+  $('#f-name').hidden=!making; $('#lost').hidden=making; pass.autocomplete=making?'new-password':'current-password';
+  n=0; $('#art').innerHTML=making?blank():door(); near=making?name:user; place(); };
+$('#swap').onclick=()=>{location.hash=making?'login':'create'};
+addEventListener('hashchange',show); show();
+
+$('#eye').onclick=()=>{const open=pass.type==='password';pass.type=open?'text':'password';$('#eye').textContent=open?'Hide':'Show';$('#eye').setAttribute('aria-label',open?'Hide password':'Show password')};
+$('#lost').onclick=()=>{$('#said').textContent='Password reset is not connected yet.'};
+
+/* ---- Checks only. TODO: send to the account server over HTTPS when it exists. Never store the password here. ---- */
+$('#form').onsubmit=e=>{ e.preventDefault(); errs(); $('#said').textContent=''; const bad=[];
+  const no=(f,t)=>{f.setAttribute('aria-invalid','true');$('#e-'+f.id).textContent=t;bad.push(f)};
+  const u=user.value.trim();
+  if(making&&!name.value.trim()) no(name,'Enter your name.');
+  if(!u) no(user,'Enter your email or username.');
+  else if(making&&u.includes('@')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u)) no(user,'This email looks incomplete.');
+  else if(making&&!u.includes('@')&&!/^[\w.-]{3,30}$/.test(u)) no(user,'Use 3 to 30 letters, numbers, dots, dashes or underscores.');
+  if(!pass.value) no(pass,'Enter your password.');
+  else if(making&&pass.value.length<8) no(pass,'Use at least 8 characters.');
+  if(bad.length){ near=bad[0]; near.focus(); return place(); }
+  $('#said').textContent='Accounts are not open yet. Nothing was sent or saved.'; };
+}
+</script>
+</body>
+</html>
