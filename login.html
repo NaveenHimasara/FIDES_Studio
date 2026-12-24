@@ -94,13 +94,13 @@ input[aria-invalid=true]{border-color:var(--bad)}
   <form id="form" novalidate>
     <h1 id="title">Log in</h1>
     <p class="sub"><span id="ask">New to Studio?</span> <button type="button" class="link" id="swap">Create an account</button></p>
-    <div class="field" id="f-name" hidden>
-      <label for="name">Your name</label>
-      <input id="name" name="name" autocomplete="name" maxlength="40" aria-describedby="e-name">
-      <p class="err" id="e-name"></p>
+    <div class="field" id="f-mail" hidden>
+      <label for="mail">Email</label>
+      <input id="mail" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="e-mail">
+      <p class="err" id="e-mail"></p>
     </div>
     <div class="field">
-      <label for="user">Email or username</label>
+      <label for="user" id="l-user">Email or username</label>
       <input id="user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120" aria-describedby="e-user">
       <p class="err" id="e-user"></p>
     </div>
@@ -120,7 +120,7 @@ input[aria-invalid=true]{border-color:var(--bad)}
 <script>
 {
 const $=s=>document.querySelector(s), INK='#f5f5f3', MATE='#8ec5ff', FIDES='#ff7657', DIM='#a9abb0';
-const name=$('#name'), user=$('#user'), pass=$('#pass'), lane=$('#lane');
+const mail=$('#mail'), user=$('#user'), pass=$('#pass'), lane=$('#lane');
 let making=false;
 
 /* ---- Pictures ---- */
@@ -140,27 +140,27 @@ const blank=()=>`<svg viewBox="0 0 520 560">`+
 /* ---- What FIDES says beside each field ---- */
 const tips={
   log:{user:'Type the email or username you signed up with.',pass:'Capital letters matter here.'},
-  make:{name:'This is the name others see beside your cursor.',user:'Either one works. With an email you can reset a lost password.',pass:'8 characters or more. A short sentence is easy to remember.'}};
+  make:{mail:'We use it for your account, and to reset a lost password.',user:'This is the name others see beside your cursor.',pass:'8 characters or more. A short sentence is easy to remember.'}};
 let near=user;
 const small=matchMedia('(max-width:720px)');
 const place=()=>{ const f=near.closest('.field');
   if(small.matches){ if(lane.parentNode!==f) f.append(lane) } else if(lane.parentNode!==$('main')) $('main').insertBefore(lane,$('#art'));
   $('#tip').textContent=tips[making?'make':'log'][near.id];
   $('#fides').style.transform=`translateY(${near.getBoundingClientRect().top-lane.getBoundingClientRect().top+20}px)` };
-[name,user,pass].forEach(f=>f.addEventListener('focus',()=>{near=f;place()}));
+[mail,user,pass].forEach(f=>f.addEventListener('focus',()=>{near=f;place()}));
 new ResizeObserver(place).observe($('#form')); small.addEventListener('change',()=>place());
 // when the phone keyboard opens, keep the box and its tip in view
 self.visualViewport?.addEventListener('resize',()=>{ if(small.matches&&document.activeElement===near) near.closest('.field').scrollIntoView({block:'center'}) });
 
 /* ---- Log in / create account, kept in the address: login.html#create ---- */
-const errs=()=>[name,user,pass].forEach(f=>{f.removeAttribute('aria-invalid');$('#e-'+f.id).textContent=''});
+const errs=()=>[mail,user,pass].forEach(f=>{f.removeAttribute('aria-invalid');$('#e-'+f.id).textContent=''});
 const peek=on=>{pass.type=on?'text':'password';$('#eye').textContent=on?'Hide':'Show';$('#eye').setAttribute('aria-label',on?'Hide password':'Show password')};
 const show=()=>{ making=location.hash==='#create'; errs(); peek(false); $('#said').textContent='';
   $('#title').textContent=$('#send').textContent=making?'Create account':'Log in';
   document.title=making?'Create your FIDES Studio account':'Log in to FIDES Studio';
   $('#ask').textContent=making?'Already have an account?':'New to Studio?'; $('#swap').textContent=making?'Log in':'Create an account';
-  $('#f-name').hidden=!making; $('#lost').hidden=making; pass.autocomplete=making?'new-password':'current-password';
-  n=0; $('#art').innerHTML=making?blank():door(); near=making?name:user; place(); };
+  $('#f-mail').hidden=!making; $('#l-user').textContent=making?'Username':'Email or username'; $('#lost').hidden=making; pass.autocomplete=making?'new-password':'current-password';
+  n=0; $('#art').innerHTML=making?blank():door(); near=making?mail:user; place(); };
 $('#swap').onclick=()=>{location.hash=making?'login':'create'};
 addEventListener('hashchange',show); show();
 
@@ -171,10 +171,11 @@ $('#lost').onclick=()=>{$('#said').textContent='Password reset is not connected 
 $('#form').onsubmit=e=>{ e.preventDefault(); errs(); $('#said').textContent=''; const bad=[];
   const no=(f,t)=>{f.setAttribute('aria-invalid','true');$('#e-'+f.id).textContent=t;bad.push(f)};
   const u=user.value.trim();
-  if(making&&!name.value.trim()) no(name,'Enter your name.');
-  if(!u) no(user,'Enter your email or username.');
-  else if(making&&u.includes('@')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u)) no(user,'This email looks incomplete.');
-  else if(making&&!u.includes('@')&&!/^[\w.-]{3,30}$/.test(u)) no(user,'Use 3 to 30 letters, numbers, dots, dashes or underscores.');
+  const m=mail.value.trim();
+  if(making&&!m) no(mail,'Enter your email.');
+  else if(making&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) no(mail,'This email looks incomplete.');
+  if(!u) no(user,making?'Choose a username.':'Enter your email or username.');
+  else if(making&&!/^[\w.-]{3,30}$/.test(u)) no(user,'Use 3 to 30 letters, numbers, dots, dashes or underscores.');
   if(!pass.value) no(pass,'Enter your password.');
   else if(making&&pass.value.length<8) no(pass,'Use at least 8 characters.');
   if(bad.length){ near=bad[0]; near.focus(); return place(); }
