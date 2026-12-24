@@ -109,6 +109,15 @@ header .end{display:flex;gap:18px;align-items:center}
 .steps text{font-family:var(--hand)}
 h3{font:500 23px/1.2 var(--display);margin-bottom:8px}
 
+/* ---------- Plans ---------- */
+#plans{border-top:1px solid var(--line)}
+.prices{list-style:none;margin:clamp(32px,4vw,56px) 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.prices li{padding:28px 20px 28px 0}
+.prices li+li{border-left:1px solid var(--line);padding-left:28px}
+.prices b{display:block;font:500 clamp(34px,3.8vw,54px)/1.1 var(--display);letter-spacing:-.03em;margin:10px 0}
+.prices li:last-child b{font-size:clamp(28px,2.7vw,38px);line-height:1.55;white-space:nowrap}
+.prices p{font-size:16px}
+
 /* ---------- Company ---------- */
 #about{border-top:1px solid var(--line);background:var(--panel)}
 #about .two{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
@@ -158,6 +167,10 @@ footer nav{margin:0;flex-wrap:wrap;gap:4px 28px}
   #says p{font-size:16px}
   .two,.steps,#about .two{grid-template-columns:minmax(0,1fr)}
   #about img{width:190px;margin:0}
+  .prices{grid-template-columns:minmax(0,1fr)}
+  .prices li,.prices li+li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 16px;padding:16px 0;border-left:0}
+  .prices li+li{border-top:1px solid var(--line)}
+  .prices h3{margin:0}.prices b,.prices li:last-child b{grid-area:1/2/3/3;margin:0;font-size:32px;line-height:1.2}
   .steps li{display:grid;grid-template-columns:minmax(104px,30%) minmax(0,1fr);column-gap:18px;align-content:start}
   .steps svg{grid-row:1/3;margin:0}
   .steps h3{align-self:end;margin-bottom:4px;font-size:20px}
@@ -166,7 +179,7 @@ footer nav{margin:0;flex-wrap:wrap;gap:4px 28px}
   .base{margin-inline:-2%}
   .phone{position:relative;width:min(82%,420px);margin:-7% 0 0 auto;touch-action:none}
 }
-@media(min-width:901px) and (max-width:1060px){header .wrap{gap:18px}nav{gap:16px}}
+@media(min-width:901px) and (max-width:1060px){header .wrap{gap:18px}nav{gap:16px}nav .wide{display:none}}
 @media(max-width:480px){header .btn.main{display:none}header .login{border:1px solid #4a4d53;border-radius:8px;padding:0 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ani,#pencil{animation:none}#says section{transition:none}}
 </style>
@@ -177,7 +190,7 @@ footer nav{margin:0;flex-wrap:wrap;gap:4px 28px}
   <a class="logo" href="#tour" aria-label="FIDES Studio home">
     <svg viewBox="0 0 30 30" fill="none" stroke-linecap="round" stroke-width="2.6" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="7" stroke="#f5f5f3"/><path d="M8 19c3-10 6-10 6-4s3 6 8-5" stroke="#ff7657"/></svg>
     <span>FIDES Studio</span></a>
-  <nav aria-label="Main"><a href="#tour">The board</a><a href="#devices">Devices</a><a href="#join">How to join</a><a href="#about">About</a><a href="#questions">Questions</a></nav>
+  <nav aria-label="Main"><a href="#tour">The board</a><a href="#devices">Devices</a><a href="#join">How to join</a><a href="#plans">Plans</a><a href="#about">About</a><a class="wide" href="#questions">Questions</a></nav>
   <div class="end"><a class="login" href="login.html">Log in</a><a class="btn main" href="login.html#create">Create account</a></div>
 </div></header>
 
@@ -229,10 +242,21 @@ footer nav{margin:0;flex-wrap:wrap;gap:4px 28px}
 <section id="join" class="band"><div class="wrap">
   <h2>From sign-up to first sketch</h2>
   <ol class="steps">
-    <li><svg id="s1" viewBox="0 0 300 200" aria-hidden="true"></svg><h3>Create your account</h3><p>Register with an email address or a username.</p></li>
+    <li><svg id="s1" viewBox="0 0 300 200" aria-hidden="true"></svg><h3>Create your account</h3><p>Register with your email, a username and a password.</p></li>
     <li><svg id="s2" viewBox="0 0 300 200" aria-hidden="true"></svg><h3>Open a board</h3><p>Each project gets its own board, its own notes and its own memory.</p></li>
     <li><svg id="s3" viewBox="0 0 300 200" aria-hidden="true"></svg><h3>Work with FIDES</h3><p>Draw your idea, then ask her about it on the board.</p></li>
   </ol>
+</div></section>
+
+<section id="plans" class="band"><div class="wrap">
+  <h2>Start free, pay when you need more</h2>
+  <ul class="prices">
+    <li><h3>Free</h3><b>$0</b><p>Some help from FIDES</p></li>
+    <li><h3>Pro</h3><b>$20</b><p>a month, more help</p></li>
+    <li><h3>Ultra</h3><b>$100</b><p>a month, the most help</p></li>
+    <li><h3>Enterprise</h3><b>Let’s talk</b><p>for universities and organisations</p></li>
+  </ul>
+  <a class="btn ghost" href="plans.html">Compare the plans</a>
 </div></section>
 
 <section id="about" class="band"><div class="wrap two">
@@ -266,7 +290,7 @@ footer nav{margin:0;flex-wrap:wrap;gap:4px 28px}
 
 <footer><div class="wrap">
   <div class="by"><img src="img/dimension-editors.webp" width="626" height="640" alt="">© 2026 Dimension Editors (Pvt) Ltd</div>
-  <nav aria-label="Footer"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="about.html#contact">Contact</a></nav>
+  <nav aria-label="Footer"><a href="plans.html">Plans</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="about.html#contact">Contact</a></nav>
 </div></footer>
 
 <script>

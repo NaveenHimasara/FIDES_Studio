@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FIDES Studio plans</title>
+<meta name="claude:search" content="Plans and prices page of FIDES Studio, a shared whiteboard with an AI member. Black page where each plan is a wide row with a hand-drawn line that gets longer as the plan includes more AI help: Free, Pro, Ultra, then Enterprise by email. Pricing page.">
+<meta name="description" content="FIDES Studio plans: Free, Pro at $20 a month, Ultra at $100 a month, and Enterprise for universities and organisations.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="pages.css">
+<style>
+.plan{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.6fr) 190px 168px;gap:20px clamp(20px,3vw,48px);align-items:center;padding:clamp(26px,3.4vw,44px) 0;border-top:1px solid var(--line)}
+.plan:last-child{border-bottom:1px solid var(--line)}
+.plan h2{margin-bottom:8px}
+.plan svg{width:100%;display:block;overflow:visible}
+.plan .amount{margin-top:6px;font-family:var(--hand);color:var(--ink)}
+.price{position:relative;justify-self:start;padding:14px 18px 14px 0;color:var(--soft);line-height:1.2}
+.price b{display:block;color:var(--ink);font:500 clamp(42px,4.4vw,62px)/1 var(--display);letter-spacing:-.03em}
+.ring{padding:20px 34px;margin-left:-34px}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.plan .btn{width:100%}
+#enterprise{background:var(--fides);color:#000;border:0}
+#enterprise p{color:#000}
+#enterprise a:not(.btn){color:#000;font-weight:600}
+#enterprise .btn{background:#000;border-color:#000;color:#fff}
+#enterprise .btn:hover{background:#1b1d20}
+#enterprise :focus-visible{outline-color:#000}
+@media(max-width:900px){
+  .plan{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+  .plan>.line{grid-column:1/-1;grid-row:2}
+  .plan>.btn{grid-column:1/-1}
+  .price{padding:0;text-align:right;justify-self:end}
+  .price b{font-size:44px}
+  .ring{padding:12px 20px;margin:-12px -14px 0 0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 30 30" fill="none" stroke-linecap="round" stroke-width="2.6" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="7" stroke="#f5f5f3"/><path d="M8 19c3-10 6-10 6-4s3 6 8-5" stroke="#ff7657"/></svg>FIDES Studio</a>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="plans.html" aria-current="page">Plans</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a class="keep" href="login.html">Log in</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap stack">
+  <h1>Start free. Pay when you need more FIDES.</h1>
+  <p>Every plan has the same board. What changes is how much FIDES can help you each month.</p>
+  <p class="status">Accounts are not open yet, so nobody can pay today. We will show the exact amount of FIDES help in each plan here before we open.</p>
+</div></section>
+
+<section class="wrap" aria-label="Plans" id="plans">
+  <article class="plan">
+    <div><h2>Free</h2><p>For trying Studio and small projects.</p></div>
+    <div class="line"><svg viewBox="0 0 480 70" aria-hidden="true"><path d="M8 50C22 14 42 14 50 38S78 62 96 28" fill="none" stroke="#a9abb0" stroke-width="6" stroke-linecap="round"/></svg><p class="amount">Some help from FIDES</p></div>
+    <div class="price"><b>$0</b>a month</div>
+    <a class="btn" href="login.html#create">Start free</a>
+  </article>
+  <article class="plan">
+    <div><h2>Pro</h2><p>For people and groups who work with FIDES every week.</p></div>
+    <div class="line"><svg viewBox="0 0 480 70" aria-hidden="true"><path d="M8 50C22 14 42 14 50 38S78 62 96 28 132 8 144 36 172 62 190 28 226 8 238 36 262 58 280 30" fill="none" stroke="#8ec5ff" stroke-width="6" stroke-linecap="round"/></svg><p class="amount">More help from FIDES</p></div>
+    <div class="price ring"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M30 16C80-2 182 2 194 42S120 100 60 96 0 62 10 36 60 4 134 8" fill="none" stroke="#ff7657" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><b>$20</b>a month</div>
+    <a class="btn main" href="login.html#create">Choose Pro</a>
+  </article>
+  <article class="plan">
+    <div><h2>Ultra</h2><p>For heavy use: big projects, open all day.</p></div>
+    <div class="line"><svg viewBox="0 0 480 70" aria-hidden="true"><path d="M8 50C22 14 42 14 50 38S78 62 96 28 132 8 144 36 172 62 190 28 226 8 238 36 266 62 284 28 320 8 332 36 360 62 378 28 414 8 426 36 452 58 472 24" fill="none" stroke="#ff7657" stroke-width="6" stroke-linecap="round"/></svg><p class="amount">The most help from FIDES</p></div>
+    <div class="price"><b>$100</b>a month</div>
+    <a class="btn" href="login.html#create">Choose Ultra</a>
+  </article>
+</section>
+
+<section class="band" id="enterprise" style="margin-top:clamp(56px,8vw,112px)"><div class="wrap two">
+  <div class="stack"><h2>Enterprise</h2><p>For universities, companies and other organisations. Every organisation is different, so we talk first and agree a price that fits.</p></div>
+  <div class="stack">
+    <p>Tell us how many people will use Studio, what they will use it for, and anything special you need.</p>
+    <a class="btn" href="mailto:dimensioneditors2001@gmail.com?subject=FIDES%20Studio%20Enterprise">Talk to our team</a>
+    <p>Or write to <a href="mailto:dimensioneditors2001@gmail.com?subject=FIDES%20Studio%20Enterprise">dimensioneditors2001@gmail.com</a></p>
+  </div>
+</div></section>
+
+<section class="band" id="every-plan" style="border-top:0"><div class="wrap side">
+  <h2>In every plan</h2>
+  <dl>
+    <div><dt>The whole board</dt><dd>Draw, write notes and plan, on a laptop or a phone.</dd></div>
+    <div><dt>Groups</dt><dd>Start a group, add members and work on one board together.</dd></div>
+    <div><dt>Project memory</dt><dd>FIDES remembers what each project has decided.</dd></div>
+    <div><dt>The same privacy</dt><dd>Your work is private in every plan, including Free. <a href="privacy.html">Read the Privacy page</a></dd></div>
+  </dl>
+</div></section>
+
+<section class="band panel" id="money"><div class="wrap side">
+  <h2>About paying</h2>
+  <dl>
+    <div><dt>Can I pay now?</dt><dd>No. Payments start when accounts open.</dd></div>
+    <div><dt>Which currency?</dt><dd>Prices are in US dollars, for one month.</dd></div>
+    <div><dt>Can prices change?</dt><dd>They may change before we open. The price you see when you pay is the one that counts.</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="by"><img src="img/dimension-editors.webp" width="626" height="640" alt="">© 2026 Dimension Editors (Pvt) Ltd</div>
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="plans.html">Plans</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="about.html#contact">Contact</a></nav>
+</div></footer>
+</body>
+</html>
