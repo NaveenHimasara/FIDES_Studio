@@ -125,21 +125,34 @@ footer{border-top:1px solid var(--line);padding:36px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 footer nav{margin:0;flex-wrap:wrap;gap:4px 28px}
 
+/* ---------- Phone and tablet: the board is a box of its own, everything else scrolls ---------- */
 @media(max-width:900px){
-  header nav{display:none}
+  header nav,.shade,#map{display:none}
   header .wrap{justify-content:space-between;gap:12px}
-  .shade{background:linear-gradient(0deg,#000 400px,transparent 460px)}
-  #stage{height:max(100svh,760px)}
-  #says{align-items:end;padding-bottom:84px}
-  #says section{width:100%;gap:14px;align-self:end;min-height:310px;align-content:start}
+  #stage{height:auto;display:flex;flex-direction:column;gap:10px;padding:82px 20px 44px}
+  #steps,#tools,#says{position:static;width:100%;margin:0}
+  #steps{order:1}#board{order:2}#tools{order:3}#says{order:4}
+  .seg{width:100%}
+  .seg button{flex:1 1 auto;padding:0 6px;font-size:16px}
+  #board{position:relative;inset:auto;flex:none;height:clamp(230px,58vw,430px);border:1px solid #4a4d53;border-radius:12px;background:#000}
+  #board.touch{border-color:var(--fides);box-shadow:0 0 0 1px var(--fides)}
+  #tools>div{width:100%;gap:6px;justify-items:stretch}
+  #tools .seg{order:-1}
+  #tools button{flex-basis:0}
+  #hint{padding:0;color:var(--soft);text-align:center}
+  #says{align-items:start;margin-top:14px}
+  #says section{width:100%;gap:14px}
   #says p{font-size:16px}
-  #map{display:none}
-  #tools{right:20px;left:20px;bottom:404px}#tools>div{width:100%;justify-items:start}
-  #steps{bottom:20px}#steps .seg{width:100%}#steps button{flex:auto;padding:0 6px;font-size:16px}
   .two,.steps{grid-template-columns:minmax(0,1fr)}
-  .steps li{max-width:520px}
+  .steps li{display:grid;grid-template-columns:minmax(104px,30%) minmax(0,1fr);column-gap:18px;align-content:start}
+  .steps svg{grid-row:1/3;margin:0}
+  .steps h3{align-self:end;margin-bottom:4px;font-size:20px}
+  .steps p{font-size:16px}
+  .rig{padding:0}
+  .base{margin-inline:-2%}
+  .phone{position:relative;width:min(82%,420px);margin:-7% 0 0 auto;touch-action:none}
 }
-@media(max-width:420px){.logo span{display:none}}
+@media(max-width:480px){header .btn.main{display:none}header .login{border:1px solid #4a4d53;border-radius:8px;padding:0 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ani,#pencil{animation:none}#says section{transition:none}}
 </style>
 </head>
@@ -289,7 +302,7 @@ map.innerHTML=stops.slice(1).map(([x,y,w,h],i)=>`<rect class="stop" data-i="${i+
 const cam=$('#cam'), eye=$('#eye'), says=[...document.querySelectorAll('#says section')], tabs=[...document.querySelectorAll('#steps button')];
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let view=[1,0,0], at=0, run=0;            // view = [zoom, x, y]; at = current stop, or -1 after the visitor moves the board
-const area=()=>{const W=board.clientWidth,H=board.clientHeight; return W>900?{x:W*.46,y:88,w:W*.52,h:H-210}:{x:14,y:80,w:W-28,h:H-570}};
+const area=()=>{const W=board.clientWidth,H=board.clientHeight; return innerWidth>900?{x:W*.46,y:88,w:W*.52,h:H-210}:{x:10,y:8,w:W-20,h:H-16}};
 const fit=([x,y,w,h])=>{const a=area(),k=Math.min(a.w/w,a.h/h); return [k,a.x+a.w/2-(x+w/2)*k,a.y+a.h/2-(y+h/2)*k]};
 const show=v=>{ const a=area(),k=v[0], lim=(o,c,max)=>c-Math.min(max,Math.max(0,(c-o)/k))*k;
   view=[k,lim(v[1],a.x+a.w/2,1600),lim(v[2],a.y+a.h/2,1000)];
@@ -308,30 +321,40 @@ map.onclick=e=>{ if(e.target.dataset.i) return go(+e.target.dataset.i);
   fly([k,a.x+a.w/2-(e.clientX-r.left)/r.width*1600*k,a.y+a.h/2-(e.clientY-r.top)/r.height*1000*k]) };
 
 /* ---- Tools. A mouse starts on Draw; a touch screen starts on none, so a finger scrolls the page ---- */
-const finger=matchMedia('(hover:none)').matches; let tool;
+const finger=matchMedia('(hover:none)').matches, spare=[30,640,660,290]; let tool;
 const pick=t=>{ tool=t; board.setAttribute('class',t?t+' touch':'');
-  $('#t-draw').setAttribute('aria-pressed',t==='draw'); $('#t-move').setAttribute('aria-pressed',t==='move');
-  $('#hint').textContent=t==='draw'?(finger?'Draw with your finger. Tap Draw again to stop.':'Press and drag to draw on the board'):t==='move'?(finger?'Drag the board. Tap Move again to stop.':'Drag to move around the board'):'Tap Draw to sketch on this board'; };
-$('#t-draw').onclick=()=>pick(finger&&tool==='draw'?'':'draw');
+  for(const [id,name] of [['draw','Draw'],['move','Move']]){ const b=$('#t-'+id),on=t===id; b.setAttribute('aria-pressed',on); b.textContent=finger&&on?'Done':name }
+  $('#hint').textContent=t==='draw'?(finger?'One finger draws, two fingers scroll':'Press and drag to draw on the board'):t==='move'?(finger?'Drag the board to look around':'Drag to move around the board'):'Tap Draw to sketch on the board'; };
+const toSpare=()=>{loose();fly(fit(spare))};
+$('#t-draw').onclick=()=>{ if(finger&&tool==='draw') return pick(''); pick('draw'); if(finger&&at===0) toSpare() };
 $('#t-move').onclick=()=>pick(finger&&tool==='move'?'':'move');
-$('#try').onclick=()=>{pick('draw');loose();fly(fit([30,560,680,380]))};
+$('#try').onclick=()=>{ pick('draw'); if(innerWidth>900){loose();return fly(fit([30,560,680,380]))} toSpare(); scrollTo({top:0}) };
 pick(finger?'':'draw');
-let grab; board.addEventListener('pointerdown',e=>{ if(tool!=='move'||e.button) return; e.preventDefault(); board.setPointerCapture(e.pointerId); loose(); grab=[e.clientX-view[1],e.clientY-view[2]] });
-board.addEventListener('pointermove',e=>{ if(grab) show([view[0],e.clientX-grab[0],e.clientY-grab[1]]) });
+// on a touch screen, drawing switches itself off once the board has left the screen
+const seen=new IntersectionObserver(([e])=>{ if(finger&&tool&&!e.isIntersecting) pick('') }); seen.observe(board);
+// two fingers scroll the page, even while drawing
+const twoFingers=(el,active,cancel)=>{ let y=null; const mid=e=>(e.touches[0].clientY+e.touches[1].clientY)/2;
+  el.addEventListener('touchstart',e=>{ if(active()&&e.touches.length===2){ cancel(); y=mid(e) } },{passive:true});
+  el.addEventListener('touchmove',e=>{ if(y===null||e.touches.length<2) return; const m=mid(e); scrollBy({top:y-m,behavior:'instant'}); y=m },{passive:true});
+  for(const x of ['touchend','touchcancel']) el.addEventListener(x,()=>y=null); };
+let grab; board.addEventListener('pointerdown',e=>{ if(tool!=='move'||e.button||!e.isPrimary) return; e.preventDefault(); board.setPointerCapture(e.pointerId); loose(); grab=[e.clientX-view[1],e.clientY-view[2]] });
+board.addEventListener('pointermove',e=>{ if(grab&&e.isPrimary) show([view[0],e.clientX-grab[0],e.clientY-grab[1]]) });
 for(const x of ['pointerup','pointercancel']) board.addEventListener(x,()=>grab=null);
 
 /* ---- Drawing ---- */
 const path=(d,c,w)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','pen');p.setAttribute('stroke',c);p.setAttribute('stroke-width',w);p.setAttribute('d',d);return p};
 const drawOn=(el,spot,targets,c,w,may,done)=>{
   let pts,lines;
-  el.addEventListener('pointerdown',e=>{ if(e.button||!may(e)) return;
+  el.addEventListener('pointerdown',e=>{ if(e.button||!e.isPrimary||!may(e)) return;
     e.preventDefault(); el.setPointerCapture(e.pointerId); pts=[spot(e)]; lines=targets.map(t=>t.appendChild(path(smooth(pts),c,w))); done?.() });
-  el.addEventListener('pointermove',e=>{ if(!pts) return; pts.push(spot(e)); const d=smooth(pts); lines.forEach(l=>l.setAttribute('d',d)) });
-  for(const x of ['pointerup','pointercancel']) el.addEventListener(x,()=>pts=null);
+  el.addEventListener('pointermove',e=>{ if(!pts||!e.isPrimary) return; pts.push(spot(e)); const d=smooth(pts); lines.forEach(l=>l.setAttribute('d',d)) });
+  for(const x of ['pointerup','pointercancel']) el.addEventListener(x,e=>{if(e.isPrimary)pts=null});
+  return ()=>{ if(pts&&pts.length<12){lines.forEach(l=>l.remove());done?.()} pts=null };   // a second finger landed: drop the short accidental line
 };
 const mine=$('#mine');
 const count=()=>{ $('#undo').disabled=$('#wipe').disabled=!mine.childElementCount; $('#turn').classList.toggle('gone',!!mine.childElementCount) };
-drawOn(board,e=>{const r=board.getBoundingClientRect();return [(e.clientX-r.left-view[1])/view[0],(e.clientY-r.top-view[2])/view[0]]},[mine],INK,5,()=>tool==='draw',count);
+const dropMine=drawOn(board,e=>{const r=board.getBoundingClientRect();return [(e.clientX-r.left-view[1])/view[0],(e.clientY-r.top-view[2])/view[0]]},[mine],INK,5,()=>tool==='draw',count);
+twoFingers(board,()=>finger&&!!tool,()=>{dropMine();grab=null});
 $('#undo').onclick=()=>{mine.lastChild?.remove();count()};
 $('#wipe').onclick=()=>{mine.textContent='';count()};
 
@@ -340,7 +363,7 @@ const still=(d,c,w)=>[d].flat().map(q=>`<path class="pen" stroke="${c}" stroke-w
 const same=still([...R(70,70,150,96),L(70,70,145,22),L(145,22,220,70),...R(128,112,34,54)],INK,5)+still([E(300,62,26,26),arrow(330,98,370,130,420,130)],MATE,5)+write(250,190,'morning sun this side',MATE,30);
 pads.forEach(p=>p.innerHTML=`<rect width="640" height="360" fill="url(#dots)"/>${same}<g></g>`);
 const layers=pads.map(p=>p.lastElementChild);
-pads.forEach((p,i)=>drawOn(p,e=>{const r=p.getBoundingClientRect();return [(e.clientX-r.left)/r.width*640,(e.clientY-r.top)/r.height*360]},layers,FIDES,6,e=>i===1||e.pointerType!=='touch'));
+pads.forEach((p,i)=>{ const drop=drawOn(p,e=>{const r=p.getBoundingClientRect();return [(e.clientX-r.left)/r.width*640,(e.clientY-r.top)/r.height*360]},layers,FIDES,6,e=>i===1||e.pointerType!=='touch'); if(i===1) twoFingers(p,()=>true,drop) });
 $('#wipe2').onclick=()=>layers.forEach(l=>l.textContent='');
 
 /* ---- Pictures for the three steps ---- */
