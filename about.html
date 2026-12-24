@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>About FIDES Studio</title>
-<meta name="claude:search" content="About page of FIDES Studio, a shared whiteboard where groups work together and ask an AI for help. Black page with a hand-drawn group scene, four steps, what groups can do, the company behind it and how to report a problem. Company and product information page.">
-<meta name="description" content="FIDES Studio is a shared workspace where a group works on one board with an AI that helps. Built by Dimension Editors.">
+<meta name="claude:search" content="About page of FIDES Studio, a whiteboard for daily plans, study, notes and stories, with an AI that helps and optional groups. Black page with a hand-drawn board, four steps, uses and tools, the company behind it and how to report a problem. Company and product information page.">
+<meta name="description" content="FIDES Studio is a board for daily plans, study, notes, stories and projects, with an AI that helps. Work alone or in a group. Built by Dimension Editors.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/icon.svg">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -22,55 +22,76 @@
 <main>
 <section class="hero"><div class="wrap two">
   <div class="stack">
-    <h1>Work together, with an AI that sees the board</h1>
-    <p>FIDES Studio is a shared workspace for you and your group. Bring your ideas to one board, and when you get stuck, ask FIDES, the AI on your team. She looks at the board and answers there.</p>
-    <div class="row"><a class="btn main" href="login.html#create">Create a group</a><a class="btn" href="index.html">Try the example board</a></div>
+    <h1>One board for your plans, studies and ideas</h1>
+    <p>FIDES Studio is a place to plan your day, learn, write and think. Put everything on one board, and ask FIDES, the AI beside you, when you need help. She looks at the board and answers there.</p>
+    <p>Use it on your own every day. When you want to work with others, create a group.</p>
     <p class="status">Studio is still being built and accounts are not open yet. This page describes the version we are preparing.</p>
   </div>
-  <svg class="art" viewBox="0 0 640 500" role="img" aria-label="Drawing: Maya writes a question and FIDES answers on the group's board">
+  <svg class="art" viewBox="0 0 640 500" role="img" aria-label="Drawing: a day plan with a checklist, a PDF and a picture. The question is what to do first, and FIDES answers on the board">
     <g fill="none" stroke="#f5f5f3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M58 44C230 38 420 42 588 39M584 34C588 140 585 260 588 372M592 368C420 372 230 367 54 371M58 376C54 260 59 150 56 38"/>
-      <path d="M104 170L104 128 190 126 190 170ZM238 168C236 128 282 118 296 144S282 190 256 182 236 176 238 168ZM196 148L230 148M147 176L147 214M104 218L104 254 190 256 190 216Z"/>
+      <path d="M92 116L112 115 113 135 92 136ZM92 157L112 156 113 176 92 177ZM92 198L112 197 113 217 92 218Z" stroke-width="3" stroke="#a9abb0"/>
+      <path d="M96 124L103 132 118 108" stroke="#8ec5ff"/>
+      <path d="M100 256L148 254 168 274 168 338 100 340ZM147 256L148 276 167 275"/>
+      <path d="M204 258L316 256 317 338 204 340ZM208 332L240 294 262 318 282 300 314 332M288 276C292 268 302 272 299 280S286 284 288 276"/>
       <path d="M96 452C92 428 124 414 140 432S136 474 114 472 96 462 96 452Z" stroke="#8ec5ff"/>
-      <path d="M176 424C250 418 330 420 372 422M368 418C371 440 370 464 372 488M376 484C310 488 240 486 172 488M176 492C172 470 175 446 172 420" stroke="#8ec5ff"/>
-      <path d="M384 446C424 432 440 390 444 338M430 354L444 336 456 354" stroke="#a9abb0" stroke-width="3"/>
+      <path d="M176 424C250 418 330 420 392 422M388 418C391 440 390 464 392 488M396 484C320 488 240 486 172 488M176 492C172 470 175 446 172 420" stroke="#8ec5ff"/>
+      <path d="M404 446C444 432 456 390 458 338M444 354L458 336 470 354" stroke="#a9abb0" stroke-width="3"/>
     </g>
-    <text x="104" y="96" font-size="28" fill="#f5f5f3">School project</text>
-    <text x="192" y="449" font-size="22" fill="#8ec5ff"><tspan x="192">Who should do</tspan><tspan x="192" dy="28">which part?</tspan></text>
-    <rect x="336" y="96" width="216" height="222" rx="7" fill="#ff7657"/>
-    <text x="356" y="134" font-size="22" fill="#000"><tspan x="356">Three parts,</tspan><tspan x="356" dy="31">three people:</tspan><tspan x="356" dy="38">Maya: drawings</tspan><tspan x="356" dy="31">Tom: parts list</tspan><tspan x="356" dy="31">Ana: the report</tspan></text>
-    <path d="M548 300l8 30 8-13 14-4z" fill="#ff7657" stroke="#000" stroke-width="2"/>
-    <path d="M206 262l8 30 8-13 14-4z" fill="#f5f5f3" stroke="#000" stroke-width="2"/><rect x="226" y="288" width="58" height="32" rx="6" fill="#f5f5f3"/><text x="238" y="311" font-size="20" fill="#000">Tom</text>
-    <text x="93" y="496" font-size="20" fill="#8ec5ff">Maya</text>
+    <text x="92" y="92" font-size="30" fill="#f5f5f3">My Monday</text>
+    <text font-size="23" fill="#f5f5f3"><tspan x="128" y="134">Buy groceries</tspan><tspan x="128" y="175">Physics, chapter 3</tspan><tspan x="128" y="216">My story, page 4</tspan></text>
+    <text x="113" y="316" font-size="22" fill="#ff7657">PDF</text>
+    <rect x="368" y="96" width="194" height="216" rx="7" fill="#ff7657"/>
+    <text font-size="23" fill="#000"><tspan x="388" y="136">Start with</tspan><tspan x="388" y="167">physics. Your</tspan><tspan x="388" y="198">test is on</tspan><tspan x="388" y="229">Thursday.</tspan><tspan x="388" y="272">Then write.</tspan></text>
+    <path d="M556 296l8 30 8-13 14-4z" fill="#ff7657" stroke="#000" stroke-width="2"/>
+    <text font-size="22" fill="#8ec5ff"><tspan x="192" y="449">What should I</tspan><tspan x="192" y="477">do first?</tspan><tspan x="102" y="496" font-size="20">You</tspan></text>
   </svg>
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
   <h2>How it works</h2>
   <ol class="how">
-    <li><h3>Create or join a group</h3><p>The person who starts a group is its leader. The leader adds the other members.</p></li>
-    <li><h3>Open a shared board</h3><p>Everyone in the group works on the same board at the same time.</p></li>
+    <li><h3>Open a project</h3><p>Make one for your week, a school subject, a story or anything you are working on.</p></li>
+    <li><h3>Fill the board</h3><p>Write notes, draw, and add your PDFs and pictures.</p></li>
     <li><h3>Ask FIDES</h3><p>Write your question beside the part you mean. FIDES looks at the board to understand it.</p></li>
-    <li><h3>Keep going together</h3><p>The answer appears on the board, where the whole group can use it.</p></li>
+    <li><h3>Come back any time</h3><p>FIDES remembers the project, so you can continue where you stopped.</p></li>
   </ol>
 </div></section>
 
-<section class="band panel" id="groups"><div class="wrap side">
-  <h2>What groups can do</h2>
+<section class="band panel" id="uses"><div class="wrap side">
+  <h2>What you can use it for</h2>
   <dl>
-    <div><dt>Brainstorm</dt><dd>Sketch rough ideas with a pen, a finger or a mouse, and write notes beside them.</dd></div>
-    <div><dt>Plan the work</dt><dd>Agree on the tasks, and keep the decisions where everyone can see them.</dd></div>
-    <div><dt>Solve a problem</dt><dd>Point at the part that is not working and ask FIDES about it.</dd></div>
-    <div><dt>Drop an idea cleanly</dt><dd>FIDES can cross it out and write the reason. Your drawing stays underneath.</dd></div>
-    <div><dt>Come back later</dt><dd>FIDES keeps a memory for each project, so the group does not have to explain it again.</dd></div>
+    <div><dt>Plan your day</dt><dd>Keep your tasks, times and reminders to yourself on one board.</dd></div>
+    <div><dt>Study and learn</dt><dd>Put your lesson notes and PDFs on the board, and ask FIDES to explain the hard parts.</dd></div>
+    <div><dt>Write notes and stories</dt><dd>Collect ideas, characters and drafts, and build them up over time.</dd></div>
+    <div><dt>Work on a project</dt><dd>Sketch it, decide things, and let FIDES remember what you decided.</dd></div>
   </dl>
+</div></section>
+
+<section class="band" id="tools"><div class="wrap side">
+  <h2>The tools on your board</h2>
+  <dl>
+    <div><dt>Notes</dt><dd>Write short notes or long texts.</dd></div>
+    <div><dt>Drawing</dt><dd>Sketch with a pen, a finger or a mouse.</dd></div>
+    <div><dt>PDF upload</dt><dd>Bring in lessons, papers and documents.</dd></div>
+    <div><dt>Image upload</dt><dd>Add photos, screenshots and pictures.</dd></div>
+    <div><dt>FIDES</dt><dd>Ask questions, get ideas, or let her cross out what you decide to drop.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band panel" id="groups"><div class="wrap side">
+  <h2>Groups, when you want them</h2>
+  <div class="stack">
+    <p>Studio works well for one person. For a school project or a team, you can also create a group and share a board.</p>
+    <p>The person who creates the group is its leader and adds the members. Everyone works on the same board at the same time. <a href="plans.html">Your plan</a> sets how many groups you can create.</p>
+  </div>
 </div></section>
 
 <section class="band" id="who-sees"><div class="wrap side">
   <h2>Who can see your work</h2>
   <dl>
+    <div><dt>Your own work</dt><dd>Private to your account.</dd></div>
     <div><dt>Group boards</dt><dd>Only the members the group leader has added.</dd></div>
-    <div><dt>Your own folders</dt><dd>Anything outside a group is private to your account.</dd></div>
     <div><dt>The public</dt><dd>Never. Your text is saved on our servers and we do not publish it.</dd></div>
     <div><dt>The AI</dt><dd>FIDES sees the board when she helps. <a href="privacy.html#studio">What the AI receives</a></dd></div>
   </dl>
@@ -78,10 +99,11 @@
 
 <section class="band" id="goal"><div class="wrap side">
   <h2>Our goal</h2>
-  <p>We want group work to feel more natural: less time switching between tools, and more time thinking and building together.</p>
+  <p>We want planning, learning and creating to feel more natural: less time switching between tools, and more time thinking and making things.</p>
 </div></section>
 
 <section class="band" id="company"><div class="wrap">
+  <p class="dream" role="img" aria-label="Create your dream world"><span aria-hidden="true">Create y<img src="img/dimension-editors.webp" width="626" height="640" alt="">ur</span> <span aria-hidden="true">dream world</span></p>
   <div class="firm">
     <img src="img/dimension-editors.webp" width="626" height="640" alt="Dimension Editors logo: a smiling monkey face with sunglasses in purple and blue">
     <div class="stack">

@@ -14,7 +14,8 @@
 .plan:last-child{border-bottom:1px solid var(--line)}
 .plan h2{margin-bottom:8px}
 .plan svg{width:100%;display:block;overflow:visible}
-.plan .amount{margin-top:6px;font-family:var(--hand);color:var(--ink)}
+.plan .amount{margin-top:4px;font-family:var(--hand);color:var(--ink)}
+.plan .amount b{font-weight:500;font-size:1.35em}
 .price{position:relative;justify-self:start;padding:14px 18px 14px 0;color:var(--soft);line-height:1.2}
 .price b{display:block;color:var(--ink);font:500 clamp(42px,4.4vw,62px)/1 var(--display);letter-spacing:-.03em}
 .ring{padding:20px 34px;margin-left:-34px}
@@ -45,26 +46,26 @@
 <main>
 <section class="hero"><div class="wrap stack">
   <h1>Start free. Pay when you need more FIDES.</h1>
-  <p>Every plan has the same board. What changes is how much FIDES can help you each month.</p>
-  <p class="status">Accounts are not open yet, so nobody can pay today. We will show the exact amount of FIDES help in each plan here before we open.</p>
+  <p>Every plan has the same board. What changes is how many answers FIDES gives you each month, and how many groups you can create.</p>
+  <p class="status">Accounts are not open yet, so nobody can pay today.</p>
 </div></section>
 
 <section class="wrap" aria-label="Plans" id="plans">
   <article class="plan">
-    <div><h2>Free</h2><p>For trying Studio and small projects.</p></div>
-    <div class="line"><svg viewBox="0 0 480 70" aria-hidden="true"><path d="M8 50C22 14 42 14 50 38S78 62 96 28" fill="none" stroke="#a9abb0" stroke-width="6" stroke-linecap="round"/></svg><p class="amount">Some help from FIDES</p></div>
+    <div><h2>Free</h2><p>For trying Studio and simple daily plans.</p></div>
+    <div class="line"><svg viewBox="0 0 480 70" aria-hidden="true"><path d="M8 50C22 14 42 14 50 38S78 62 96 28" fill="none" stroke="#a9abb0" stroke-width="6" stroke-linecap="round"/></svg><p class="amount"><b>20</b> FIDES answers a month</p><p class="amount"><b>3</b> groups you can create</p></div>
     <div class="price"><b>$0</b>a month</div>
     <a class="btn" href="login.html#create">Start free</a>
   </article>
   <article class="plan">
-    <div><h2>Pro</h2><p>For people and groups who work with FIDES every week.</p></div>
-    <div class="line"><svg viewBox="0 0 480 70" aria-hidden="true"><path d="M8 50C22 14 42 14 50 38S78 62 96 28 132 8 144 36 172 62 190 28 226 8 238 36 262 58 280 30" fill="none" stroke="#8ec5ff" stroke-width="6" stroke-linecap="round"/></svg><p class="amount">More help from FIDES</p></div>
+    <div><h2>Pro</h2><p>For study, writing and planning with FIDES every day.</p></div>
+    <div class="line"><svg viewBox="0 0 480 70" aria-hidden="true"><path d="M8 50C22 14 42 14 50 38S78 62 96 28 132 8 144 36 172 62 190 28 226 8 238 36 262 58 280 30" fill="none" stroke="#8ec5ff" stroke-width="6" stroke-linecap="round"/></svg><p class="amount"><b>400</b> FIDES answers a month</p><p class="amount"><b>6</b> groups you can create</p></div>
     <div class="price ring"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M30 16C80-2 182 2 194 42S120 100 60 96 0 62 10 36 60 4 134 8" fill="none" stroke="#ff7657" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><b>$20</b>a month</div>
     <a class="btn main" href="login.html#create">Choose Pro</a>
   </article>
   <article class="plan">
-    <div><h2>Ultra</h2><p>For heavy use: big projects, open all day.</p></div>
-    <div class="line"><svg viewBox="0 0 480 70" aria-hidden="true"><path d="M8 50C22 14 42 14 50 38S78 62 96 28 132 8 144 36 172 62 190 28 226 8 238 36 266 62 284 28 320 8 332 36 360 62 378 28 414 8 426 36 452 58 472 24" fill="none" stroke="#ff7657" stroke-width="6" stroke-linecap="round"/></svg><p class="amount">The most help from FIDES</p></div>
+    <div><h2>Ultra</h2><p>For big projects and heavy use, all day long.</p></div>
+    <div class="line"><svg viewBox="0 0 480 70" aria-hidden="true"><path d="M8 50C22 14 42 14 50 38S78 62 96 28 132 8 144 36 172 62 190 28 226 8 238 36 266 62 284 28 320 8 332 36 360 62 378 28 414 8 426 36 452 58 472 24" fill="none" stroke="#ff7657" stroke-width="6" stroke-linecap="round"/></svg><p class="amount"><b>2,000</b> FIDES answers a month</p><p class="amount"><b>12</b> groups you can create</p></div>
     <div class="price"><b>$100</b>a month</div>
     <a class="btn" href="login.html#create">Choose Ultra</a>
   </article>
@@ -82,8 +83,8 @@
 <section class="band" id="every-plan" style="border-top:0"><div class="wrap side">
   <h2>In every plan</h2>
   <dl>
-    <div><dt>The whole board</dt><dd>Draw, write notes and plan, on a laptop or a phone.</dd></div>
-    <div><dt>Groups</dt><dd>Start a group, add members and work on one board together.</dd></div>
+    <div><dt>The whole board</dt><dd>Write notes and stories, draw and plan, on a laptop or a phone.</dd></div>
+    <div><dt>Your files</dt><dd>Add PDFs and pictures to your boards.</dd></div>
     <div><dt>Project memory</dt><dd>FIDES remembers what each project has decided.</dd></div>
     <div><dt>The same privacy</dt><dd>Your work is private in every plan, including Free. <a href="privacy.html">Read the Privacy page</a></dd></div>
   </dl>
@@ -92,6 +93,7 @@
 <section class="band panel" id="money"><div class="wrap side">
   <h2>About paying</h2>
   <dl>
+    <div><dt>What is one answer?</dt><dd>Each time FIDES replies to you on the board counts as one answer.</dd></div>
     <div><dt>Can I pay now?</dt><dd>No. Payments start when accounts open.</dd></div>
     <div><dt>Which currency?</dt><dd>Prices are in US dollars, for one month.</dd></div>
     <div><dt>Can prices change?</dt><dd>They may change before we open. The price you see when you pay is the one that counts.</dd></div>
