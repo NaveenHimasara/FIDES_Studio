@@ -5,7 +5,8 @@
 <title>Log in to FIDES Studio</title>
 <meta name="claude:search" content="Login and registration page template for FIDES Studio, a shared whiteboard with an AI member. Black dotted board with one form that switches between log in and create account, a coral FIDES note that points at the active field, and a hand-drawn door or blank board beside it. Sign-in, sign-up page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600&family=Shantell+Sans:wght@400;500&display=swap">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
   color-scheme:dark;
@@ -53,6 +54,8 @@ input[aria-invalid=true]{border-color:var(--bad)}
 #send:hover{background:#fff}
 #said{margin:0;border:1px solid #4a4d53;border-radius:8px;padding:12px 16px}
 #said:empty{display:none}
+
+#care{margin:-6px 0 0;font-size:15px}
 
 /* FIDES stands beside the field you are filling in */
 #lane{align-self:stretch;position:relative}
@@ -107,6 +110,7 @@ input[aria-invalid=true]{border-color:var(--bad)}
       <p class="err" id="e-pass"></p>
     </div>
     <button id="send">Log in</button>
+    <p class="sub" id="care">See how we handle data on our <a href="privacy.html">Privacy page</a>.</p>
     <p id="said" role="status"></p>
   </form>
   <div id="lane"><div id="fides"><svg class="far" viewBox="0 0 26 32" aria-hidden="true"><path d="M2 2l7 27 7-11 9-4z" fill="#ff7657" stroke="#000" stroke-width="1.5"/></svg><svg class="close" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 10L8 0l8 10z" fill="#ff7657"/></svg><div aria-live="polite"><b>FIDES</b><span id="tip"></span></div></div></div>
