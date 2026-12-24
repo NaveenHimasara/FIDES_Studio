@@ -93,7 +93,8 @@ input[aria-invalid=true]{border-color:var(--bad)}
 <main class="wrap">
   <form id="form" novalidate>
     <h1 id="title">Log in</h1>
-    <p class="sub"><span id="ask">New to Studio?</span> <button type="button" class="link" id="swap">Create an account</button></p>
+    <p class="sub"><span id="ask">New to Studio?</span> <button type="button" class="link" id="swap">Create a free account</button></p>
+    <p class="sub" id="free" hidden>You start on the Free plan: $0 a month, with 3 groups and 6 project folders.</p>
     <div class="field" id="f-mail" hidden>
       <label for="mail">Email</label>
       <input id="mail" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="e-mail">
@@ -156,9 +157,9 @@ self.visualViewport?.addEventListener('resize',()=>{ if(small.matches&&document.
 const errs=()=>[mail,user,pass].forEach(f=>{f.removeAttribute('aria-invalid');$('#e-'+f.id).textContent=''});
 const peek=on=>{pass.type=on?'text':'password';$('#eye').textContent=on?'Hide':'Show';$('#eye').setAttribute('aria-label',on?'Hide password':'Show password')};
 const show=()=>{ making=location.hash==='#create'; errs(); peek(false); $('#said').textContent='';
-  $('#title').textContent=$('#send').textContent=making?'Create account':'Log in';
-  document.title=making?'Create your FIDES Studio account':'Log in to FIDES Studio';
-  $('#ask').textContent=making?'Already have an account?':'New to Studio?'; $('#swap').textContent=making?'Log in':'Create an account';
+  $('#title').textContent=making?'Create a free account':'Log in'; $('#send').textContent=making?'Create free account':'Log in';
+  document.title=making?'Create your free FIDES Studio account':'Log in to FIDES Studio';
+  $('#ask').textContent=making?'Already have an account?':'New to Studio?'; $('#swap').textContent=making?'Log in':'Create a free account'; $('#free').hidden=!making;
   $('#f-mail').hidden=!making; $('#l-user').textContent=making?'Username':'Email or username'; $('#lost').hidden=making; pass.autocomplete=making?'new-password':'current-password';
   n=0; $('#art').innerHTML=making?blank():door(); near=making?mail:user; place(); };
 $('#swap').onclick=()=>{location.hash=making?'login':'create'};
